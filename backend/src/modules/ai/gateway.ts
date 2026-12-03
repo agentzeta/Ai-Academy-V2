@@ -19,7 +19,7 @@ export const MODELS: Record<ModelAlias, { provider: Provider; model: () => strin
 };
 const FALLBACK: ModelAlias[] = ["claude", "gpt", "gemini"];
 
-export const DAILY_LIMITS: Record<string, number> = { free: 50, standard: 200, premium: 500 };
+export const DAILY_LIMITS: Record<string, number> = { free: 10, pro: 200, teams: 200, cohort: 200, executive: 200 };
 const istDay = () => new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10);
 const month = () => new Date().toISOString().slice(0, 7);
 

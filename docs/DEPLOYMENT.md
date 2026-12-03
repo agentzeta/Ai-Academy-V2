@@ -4,9 +4,9 @@
 
 The repository root is the website. `.github/workflows/pages.yml` publishes everything except `backend/` and `docs/`.
 
-1. Push to `main` on `github.com/agentzeta/AI-Acedemy`.
+1. Push to `main` on `github.com/agentzeta/AI-Academy-v2`.
 2. In the repository, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. The workflow runs on every push and on `repository_dispatch: cms-publish`. The site appears at `https://agentzeta.github.io/AI-Acedemy/`.
+3. The workflow runs on every push and on `repository_dispatch: cms-publish`. The site appears at `https://agentzeta.github.io/AI-Academy-v2/`.
 
 > GitHub Pages paths are case-sensitive and follow the repository name. If you rename the repository to `Ai-Academy`, the URL becomes `https://agentzeta.github.io/Ai-Academy/`. Update `canonical` links, `sitemap.xml`, `robots.txt` and the absolute paths in `404.html` to match.
 

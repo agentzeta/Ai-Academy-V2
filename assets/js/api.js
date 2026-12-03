@@ -52,6 +52,12 @@
     te: "నేను సహాయం చేస్తాను. ముందుగా చెప్పండి — మోడల్ ఇక్కడ ఎందుకు తప్పు చేయవచ్చని మీరు అనుకుంటున్నారు?"
   };
 
+  const cannedAnswers = {
+    "usable first draft": "Give the model four things: who it's for, what it must include, what to avoid, and the format. For example: \"Write a 120-word update for our Tier-2 merchants on instant refunds. Lead with the benefit, one example, end with how to turn it on. Plain English.\" Module 5 turns this into a reusable template you'll use daily.",
+    "computer-use agent": "It can operate a browser or desktop like you would: open sites, fill forms, copy data between apps and file the result. Good first jobs are repetitive ones you can check quickly, like pulling 30 invoices into a sheet. In Module 41 you'll set one up with guardrails so it asks before anything irreversible.",
+    "without knowing how to code": "Yes. You describe the app, an AI coding tool writes it, and you test and steer. In Module 13 learners ship a working web app in a day. The skill we teach is checking what the AI built, so it actually works for your users."
+  };
+
   const demoModels = {
     claude: { label: "Claude", tone: (p) => `I'd approach "${p.slice(0, 48)}${p.length > 48 ? "…" : ""}" in three steps: clarify the goal and audience, draft a structure, then pressure-test it against one counter-example. Here is a first pass at the structure, with assumptions marked so you can correct them.` },
     gpt: { label: "GPT", tone: (p) => `Sure — here's a concise answer to "${p.slice(0, 48)}${p.length > 48 ? "…" : ""}". 1) Define success. 2) List constraints. 3) Produce the draft. 4) Review for gaps. Let me know if you want a longer version or a table.` },
@@ -68,6 +74,8 @@
     },
     async tutor({ message, mode = "SOCRATIC", language = "en" }) {
       await wait(650 + Math.random() * 500);
+      const canned = Object.entries(cannedAnswers).find(([k]) => message.toLowerCase().includes(k));
+      if (canned && language === "en") return { reply: canned[1], mode, demo: true };
       const text = language !== "en" && indic[language] ? indic[language] : (tutorScripts[mode] || tutorScripts.SOCRATIC)(message);
       return { reply: text, mode, tokens: { input: Math.ceil(message.length / 4), output: Math.ceil(text.length / 4) }, demo: true };
     },

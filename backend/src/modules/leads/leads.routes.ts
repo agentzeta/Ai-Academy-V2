@@ -14,7 +14,10 @@ const body = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(254),
   phone: z.string().trim().regex(/^[+\d][\d\s-]{7,16}$/, "Enter a phone number with country code.").optional().or(z.literal("")),
   company: z.string().trim().max(160).optional(),
-  program: z.enum(["foundation", "full", "executive", "partner"]),
+  program: z.enum(["pro", "cohort", "executive", "partner", "smb", "foundation", "full"]),
+  interest: z.enum(["check", "consultation", "starter"]).optional(),
+  builds: z.string().max(300).optional(),
+  size: z.string().max(40).optional(),
   background: z.string().trim().min(20, "Tell us a little more — at least 20 characters.").max(3000),
   consent: z.literal("yes", { errorMap: () => ({ message: "Consent is required to process your application." }) }),
   source: z.string().max(40).default("website"),
@@ -26,7 +29,7 @@ const body = z.object({
 leadsRouter.post("/", formLimiter, validate({ body }), ah(async (req, res) => {
   const b = req.body as z.infer<typeof body>;
   const lead = await prisma.lead.create({
-    data: { name: b.name, email: b.email, phone: b.phone || null, company: b.company, program: b.program, background: b.background, source: b.source, utm: b.utm, consentAt: new Date(), ipHash: req.ip ? sha256(req.ip).slice(0, 16) : null }
+    data: { name: b.name, email: b.email, phone: b.phone || null, company: b.company, program: b.program, interest: b.interest, details: { builds: b.builds, size: b.size }, background: b.background, source: b.source, utm: b.utm, consentAt: new Date(), ipHash: req.ip ? sha256(req.ip).slice(0, 16) : null }
   });
   await queues.email.add("lead-received", { leadId: lead.id });
   ok(res, { id: lead.id, status: "received" }, undefined, 201);

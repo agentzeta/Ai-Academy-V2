@@ -19,12 +19,14 @@
     cohort: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.8 0 5 1.8 5 4.5"/>',
     talent: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
     briefs: '<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    library: '<path d="M4 19V5a2 2 0 012-2h3v18H6a2 2 0 01-2-2zM9 3h4v18H9zM15 4l3.5-1 3 17-3.5 1z"/>',
+    billing: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
     settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>'
   };
   const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[k]}</svg>`;
 
   const roles = {
-    learner: { name: "Priya Raman", initials: "PR", home: "today", nav: [["today", "Today"], ["learn", "Learn"], ["tutor", "Tutor"], ["playground", "Playground"], ["portfolio", "Portfolio"], ["careers", "Careers"], ["settings", "Privacy and data"]] },
+    learner: { name: "Priya Raman", initials: "PR", home: "today", nav: [["today", "Today"], ["learn", "Learn"], ["tutor", "Tutor"], ["playground", "Playground"], ["library", "Learning materials"], ["portfolio", "Portfolio"], ["careers", "Careers"], ["billing", "Plan and billing"], ["settings", "Privacy and data"]] },
     wizard: { name: "Arjun Mehta", initials: "AM", home: "review", nav: [["review", "Review queue"], ["cohort", "My cohort"], ["playground", "Playground"], ["settings", "Privacy and data"]] },
     company: { name: "Meera Iyer, Razorpay", initials: "MI", home: "talent", nav: [["talent", "Talent search"], ["briefs", "Project briefs"], ["settings", "Privacy and data"]] }
   };
@@ -38,6 +40,26 @@
   const setDone = (n, i) => { const d = done(); d[n] = [...new Set([...(d[n] || []), i])]; S.set("aia.done", d); };
   const lessonsOf = (m) => m.sessions.length ? m.sessions : (m.schedule.length ? m.schedule.map(s => s.replace(/^Day [\d-]+: /, "")) : ["Overview"]);
   const progressOf = (m) => { const l = lessonsOf(m).length; return Math.min(100, Math.round(((done()[m.n] || []).length / l) * 100)); };
+
+  /* ---------- Plan state (demo: stored locally; live: GET /billing/me) ---------- */
+  const PLAN_NAMES = { free: "Free", pro: "Pro", cohort: "Career Cohort", executive: "Executive" };
+  const plan = () => S.get("aia.plan", "pro");
+  const trialDaysLeft = () => { const t = S.get("aia.trialStart", Date.now() - 3 * 86_400_000); return Math.max(0, 7 - Math.floor((Date.now() - t) / 86_400_000)); };
+  const onTrial = () => plan() === "pro" && !S.get("aia.paid", false);
+  const isPaidPlan = () => plan() !== "free";
+  const cur = () => (window.AIA_PLANS ? AIA_PLANS.guessCurrency() : "USD");
+  const money = (n) => (window.AIA_PLANS ? AIA_PLANS.fmt(n, cur()) : "$" + n);
+
+  function trialBar() {
+    document.querySelector(".trial-bar")?.remove();
+    if (role !== "learner") return;
+    let html = "";
+    if (plan() === "free") html = `<span><b>You're on Free.</b> Unlock all 50 modules, three models side by side and the technical library.</span><a class="btn btn-primary btn-sm" href="signup.html#plan=pro&step=plan">Start 7-day free trial</a>`;
+    else if (onTrial()) html = `<span><b>${trialDaysLeft()} days left in your Pro trial.</b> Keep everything for ${money(cur() === "INR" ? 999 : 19)} a month, or save 35% yearly.</span><a class="btn btn-primary btn-sm" href="#/billing">Go Pro now</a>`;
+    if (!html) return;
+    const bar = document.createElement("div"); bar.className = "trial-bar"; bar.innerHTML = html;
+    document.querySelector(".main").prepend(bar);
+  }
 
   /* ---------- Views ---------- */
   const views = {};
@@ -162,7 +184,8 @@ Better: "You're writing for our customers in Tier-2 cities who
   ];
 
   views.playground = () => {
-    const usage = S.get("aia.usage", { calls: 37, limit: 200 });
+    const limit = plan() === "free" ? 10 : 200;
+    const usage = { calls: Math.min(S.get("aia.usage", { calls: 37 }).calls, plan() === "free" ? 6 : 999), limit };
     return `
     <div class="grid">
       <section class="panel pg-input">
@@ -172,15 +195,15 @@ Better: "You're writing for our customers in Tier-2 cities who
         <div class="pg-controls">
           <fieldset class="toggles" style="border:0;padding:0;margin:0"><legend class="visually-hidden">Models to compare</legend>
             <label class="toggle"><input type="checkbox" name="model" value="claude" checked> Claude</label>
-            <label class="toggle"><input type="checkbox" name="model" value="gpt" checked> GPT</label>
-            <label class="toggle"><input type="checkbox" name="model" value="gemini" checked> Gemini</label>
+            <label class="toggle"><input type="checkbox" name="model" value="gpt" ${isPaidPlan() ? "checked" : "disabled"}> GPT${isPaidPlan() ? "" : " (Pro)"}</label>
+            <label class="toggle"><input type="checkbox" name="model" value="gemini" ${isPaidPlan() ? "checked" : "disabled"}> Gemini${isPaidPlan() ? "" : " (Pro)"}</label>
           </fieldset>
           <button class="btn btn-primary" id="run" type="button">Run on selected models</button>
         </div>
       </section>
       <div class="grid g-3" id="pg-out"><p class="muted" style="grid-column:1/-1">Outputs appear here side by side. Pick the best one and say why; that judgment is the skill Module 15 builds.</p></div>
       <section class="panel"><h2>Your usage today</h2>
-        <div class="usage"><span>${usage.calls} of ${usage.limit} calls on the Standard plan</span><span class="muted">Resets at midnight IST</span></div>
+        <div class="usage"><span>${usage.calls} of ${usage.limit} calls today on ${PLAN_NAMES[plan()]}${onTrial() ? " (trial)" : ""}</span><span class="muted">Resets at midnight IST</span></div>
         <div class="bar mt-1 ${usage.calls / usage.limit > .8 ? "sun" : ""}"><i id="usage-bar" style="width:${(usage.calls / usage.limit) * 100}%"></i></div>
       </section>
     </div>`;
@@ -281,6 +304,33 @@ Better: "You're writing for our customers in Tier-2 cities who
       <li><span class="dot live"></span><span><b>Merchant onboarding FAQ assistant</b><br><span class="muted">Team of 5, week 2 of 3</span></span><span class="pill">In progress</span></li>
       <li><span class="dot done"></span><span><b>KYC document triage</b><br><span class="muted">Delivered, rated 4.6 of 5</span></span><span class="pill ok">Complete</span></li>
     </ul></section></div>`;
+
+  views.library = () => {
+    const top = (window.__res || []).filter(r => !r.pro).sort((a, b) => b.pop - a.pop).slice(0, 6);
+    const tech = (window.__res || []).filter(r => r.pro).slice(0, 3);
+    const prog = S.get("aia.res.progress", {});
+    return `<div class="grid">
+      <section class="welcome"><div><h2>Learn beyond the modules</h2><p>Hand-picked free courses, books and newsletters, matched to Module ${CURRENT_MODULE}. Open them in the reader to keep notes and progress here.</p></div><a class="btn btn-primary" href="resources.html">Open the full library</a></section>
+      <section class="panel"><h2>Recommended for this week</h2><div class="grid g-3">${top.map(r => `<article class="panel" style="display:grid;gap:.4rem"><span class="muted">${esc(r.provider)}</span><h3>${esc(r.title)}</h3><p class="muted">${esc(r.time)}, ${esc(r.cost)}</p>${prog[r.id] ? '<span class="pill ok">Completed</span>' : ""}<a class="btn btn-quiet btn-sm" href="reader.html#${r.id}" style="justify-self:start">${r.embed ? "Watch here" : "Open in reader"}</a></article>`).join("")}</div></section>
+      <section class="panel"><h2>Technical library ${isPaidPlan() ? "" : '<span class="pill warn">Pro</span>'}</h2><ul class="list">${tech.map(r => `<li><span class="dot ${isPaidPlan() ? "live" : ""}"></span><span><b>${esc(r.title)}</b><br><span class="muted">${esc(r.path)}, ${esc(r.provider)}</span></span>${isPaidPlan() ? `<a class="btn btn-quiet btn-sm" href="reader.html#${r.id}">Start</a>` : `<a class="btn btn-primary btn-sm" href="#/billing">Unlock</a>`}</li>`).join("")}</ul></section>
+    </div>`;
+  };
+
+  views.billing = () => {
+    const p = plan(); const c = cur();
+    const P = window.AIA_PLANS;
+    const card = (id) => { const x = P.PLANS.find(z => z.id === id); const pr = P.priceOf(x, c, "month"); return `<article class="panel" style="display:grid;gap:.6rem;${x.featured ? "border:2px solid var(--action)" : ""}"><h3 style="font-size:var(--t-lg)">${x.name}</h3><p class="muted">${x.for}</p><p><b style="font-size:var(--t-2xl)">${pr.main}</b> <span class="muted">${pr.per}</span></p><p class="muted">${pr.sub}</p>${id === p && !onTrial() ? '<span class="pill ok">Your plan</span>' : `<a class="btn ${x.featured || id === "pro" ? "btn-primary" : "btn-quiet"} btn-sm" href="${id === "pro" && onTrial() ? "#/billing" : `signup.html#plan=${id}&step=${id === "pro" ? "plan" : "pay"}`}" ${id === "pro" && onTrial() ? 'data-gopro' : ""}>${id === "pro" && onTrial() ? "Keep Pro" : "Choose " + x.name}</a>`}</article>`; };
+    return `<div class="grid" style="max-width:1000px">
+      <section class="panel"><h2>Your plan</h2>
+        <div class="usage"><span><b style="font-size:var(--t-lg)">${PLAN_NAMES[p]}${onTrial() ? " trial" : ""}</b><br><span class="muted">${onTrial() ? `${trialDaysLeft()} days left. You won't be charged unless you choose to keep Pro.` : p === "free" ? "Free forever. Upgrade anytime." : "Active"}</span></span><span class="muted">Currency: ${c}</span></div>
+        ${onTrial() ? `<div class="bar mt-1 sun"><i style="width:${((7 - trialDaysLeft()) / 7) * 100}%"></i></div>` : ""}
+      </section>
+      <div class="plan-cards">${card("pro")}${card("cohort")}${card("executive")}</div>
+      <section class="panel"><h2>Payment method</h2><p class="read">${c === "INR" ? "UPI AutoPay or card mandate through Razorpay. You'll get a reminder 24 hours before each charge, and a GST invoice by email." : "International card in USD with 3-D Secure. Receipts are emailed after each payment."}</p>
+        <div class="chips">${(c === "INR" ? ["UPI", "RuPay", "Visa", "Mastercard", "Net banking", "No-cost EMI"] : ["Visa", "Mastercard", "Amex", "Apple Pay", "Google Pay"]).map(m => `<span class="chip">${m}</span>`).join("")}</div></section>
+      <section class="panel" style="overflow-x:auto"><h2>Invoices</h2>${p === "free" || onTrial() ? '<p class="muted">No invoices yet. They appear here after your first payment.</p>' : `<table class="tbl"><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th></th></tr></thead><tbody><tr><td>3 Dec 2026</td><td>${PLAN_NAMES[p]}</td><td>${money(p === "pro" ? (c === "INR" ? 999 : 19) : P.PLANS.find(z => z.id === p).price[c].once)}</td><td><button class="btn btn-quiet btn-sm" type="button" data-toast="Invoice downloaded">Download</button></td></tr></tbody></table>`}</section>
+    </div>`;
+  };
 
   views.settings = () => {
     const c = S.get("aia.consent", { share: false, annotate: false, indic: true, digest: true });
@@ -383,7 +433,8 @@ Better: "You're writing for our customers in Tier-2 cities who
     view.innerHTML = views[key](...parts.slice(1));
     $$("a", nav).forEach(a => a.dataset.k === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     document.title = `${title.textContent} | AI Academy by AK`;
-    bindChat(); bindPlayground(); bindCommon();
+    bindChat(); bindPlayground(); bindCommon(); trialBar();
+    $$("[data-gopro]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); location.href = "signup.html#plan=pro&step=account"; }));
     side.classList.remove("open"); $("#menu-btn").setAttribute("aria-expanded", "false");
     view.scrollTop = 0; document.querySelector(".main").scrollTop = 0;
   }
@@ -393,5 +444,7 @@ Better: "You're writing for our customers in Tier-2 cities who
   window.addEventListener("hashchange", () => { route(); view.focus({ preventScroll: true }); });
 
   if (!AIA.live) $("#demo-flag").hidden = false;
-  AIA.curriculum().then(d => { data = d; renderNav(); route(); });
+  const root = document.querySelector('meta[name="aia-root"]')?.content || ".";
+  Promise.all([AIA.curriculum(), fetch(`${root}/assets/data/resources.json`).then(r => r.json()).catch(() => [])])
+    .then(([d, res]) => { data = d; window.__res = res; renderNav(); route(); });
 })();

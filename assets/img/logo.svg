@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" role="img" aria-label="AI Academy by AK">
-  <g transform="translate(4,4)">
-    <g fill="none" stroke="#0E4A52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M11 54 L29 13 L29 54"/><path d="M18.5 38 H29"/><path d="M29 36 L49 13"/><path d="M37.5 27 L53 54"/>
-    </g>
-    <circle cx="29" cy="12" r="5" fill="#E39B2D"/>
-  </g>
-  <text x="76" y="44" font-family="'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', sans-serif" font-size="31" font-weight="650" letter-spacing="-0.6" fill="#0F1E24">AI Academy</text>
-  <text x="268" y="44" font-family="'Literata', Georgia, serif" font-size="19" font-style="italic" fill="#4F6B6C">by AK</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" role="img" aria-label="AI Academy by AK"><g transform="translate(4,4)"><g fill="none" stroke="#7A87EC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 54 L29 13 L29 54"/><path d="M18.5 38 H29"/><path d="M29 36 L49 13"/><path d="M37.5 27 L53 54"/></g><circle cx="29" cy="12" r="5" fill="#F4A882"/></g><text x="76" y="44" font-family="'Bricolage Grotesque','Avenir Next','Segoe UI',sans-serif" font-size="31" font-weight="650" letter-spacing="-0.6" fill="#23253F">AI Academy</text><text x="268" y="44" font-family="'Literata',Georgia,serif" font-size="19" font-style="italic" fill="#6F7293">by AK</text></svg>

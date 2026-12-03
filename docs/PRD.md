@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 2.0 (supersedes Application Spec v1.0, Feb 2026) |
+| **Version** | 2.1 (v2.0 plus the December 2026 redesign; supersedes Application Spec v1.0) |
 | **Date** | 3 December 2026 |
 | **Owner** | AK, Founder |
 | **Status** | Draft for review |
@@ -28,6 +28,37 @@ The February documents describe a capable platform. This version keeps their cor
 | 4 | **Modular monolith first, services later.** One TypeScript API with clear module boundaries, PostgreSQL (with pgvector), Redis and S3. No MongoDB, Pinecone, Elasticsearch or Kubernetes at launch. | The February architecture has 9 datastores for a 30-learner pilot. One Postgres covers relational, document (JSONB), vector and full-text needs until roughly 50,000 learners. Fewer moving parts means faster delivery and a smaller security surface. |
 | 5 | **Static-first public site** (GitHub Pages or any CDN) with a headless CMS behind an editorial workflow. | The marketing site has no reason to depend on the API being up. It loads fast, is cheap to host, and stays secure. |
 | 6 | **Indic languages from day one in the tutor** (Hindi, Tamil, Telugu), not Phase 3. | Language is a differentiator in the Indian market and costs little with current models. |
+
+
+### 1.2 What changed in v2.1 (December 2026 redesign)
+
+| Area | Change |
+|---|---|
+| Brand | Pastel palette (lavender, periwinkle, apricot) replaces teal and mustard. The logo shape is unchanged. |
+| Positioning | Copy is about outcomes ("be in control while hiring changes"), with a measured promise: at least 3x faster on the tasks you hand to AI, scored by a week-1 vs week-16 benchmark. |
+| Conversion | The landing page has a live tutor demo (no sign-up), a 2-minute readiness quiz, a 7-day Pro trial with no card, pricing with currency and period toggles, email capture and a sticky mobile CTA. |
+| Pricing | Tiers in USD with INR checkout: Free, Pro ($19/mo, $149/yr), Career Cohort ($799), Executive ($1,999), Teams ($39/seat). See `docs/PAYMENTS.md`. |
+| New pages | For learners, For companies (ROI calculator, team plans), Small business (free check → ₹25k consultation → ₹1L package; see `docs/SMALL-BUSINESS-OFFER.md`), Pricing, Learning materials, Reader, Sign-up flow, Log in. |
+| Learning materials | 84 curated resources: free courses, books, guides, communities, newsletters, plus a Pro technical library (interpretability, inference, compute, chips). We link to originals and don't re-host. YouTube lectures play in the in-site reader; other providers open in a new tab while notes, progress and the tutor stay on our site. |
+| App | Trial banner, Plan and billing view, Learning materials view, GPT and Gemini comparison gated to Pro. |
+| Backend | `billing` module (plans, trial, Razorpay orders and subscriptions, webhook, cancellation, small-business services), `resources` module, plan-based AI quotas (`402 UPGRADE_REQUIRED` for gated features). |
+
+**Requirements added**
+
+| ID | Requirement | Priority |
+|---|---|---|
+| B-1 | 7-day Pro trial without a card, one per person, reminder email 2 days before the end | P0 |
+| B-2 | USD list prices; the INR price is applied when the billing country is India; GST invoice for INR | P0 |
+| B-3 | Pro subscription by UPI AutoPay or card mandate (INR) and by international card (USD) | P0 |
+| B-4 | Career Cohort payable at once, in 3 instalments, or by no-cost EMI (INR) | P1 |
+| B-5 | Cancel anytime; access continues to the end of the paid period | P0 |
+| R-1 | Learning library with category tabs, level, cost and format filters, search, sorting and 12-per-page pagination | P0 |
+| R-2 | In-site reader: YouTube embeds, notes, completion and tutor; providers that block embedding open in a new tab | P0 |
+| R-3 | Pro technical library: titles visible to everyone, study paths and notes for Pro only | P1 |
+| R-4 | Monthly link and price check of every resource; "last checked" date shown on the page | P1 |
+| S-1 | Small-business funnel: free check, paid consultation credited within 30 days, fixed-menu package, optional care plan | P1 |
+
+**Claims policy.** "3x" is presented as a target that is measured, not a guarantee. The CMS outcome-claim rule (C-10) applies to any page that states results.
 
 ## 2. Problem and opportunity
 

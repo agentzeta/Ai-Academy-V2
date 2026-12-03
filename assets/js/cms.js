@@ -82,7 +82,7 @@
 
   function showApp() {
     $("#signin").hidden = true; $("#cms").hidden = false;
-    $("#cms-who").innerHTML = `Signed in as<br><b style="color:var(--paper)">${esc(user.email)}</b><br>${esc(user.role[0].toUpperCase() + user.role.slice(1))}`;
+    $("#cms-who").innerHTML = `Signed in as<br><b style="color:var(--ink)">${esc(user.email)}</b><br>${esc(user.role[0].toUpperCase() + user.role.slice(1))}`;
     renderNav(); list();
   }
   if (AIA.live) { $("#si-role-wrap").hidden = true; $("#si-note").textContent = "Signed-in sessions expire after 15 minutes of inactivity."; $("#si-pass").value = ""; }

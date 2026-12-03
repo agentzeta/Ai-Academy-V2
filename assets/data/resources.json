@@ -1,0 +1,1569 @@
+[
+ {
+  "id": "cou-001",
+  "cat": "courses",
+  "title": "Intro to Large Language Models",
+  "provider": "Andrej Karpathy (YouTube)",
+  "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+  "level": "Beginner",
+  "time": "1 hr",
+  "cost": "Free",
+  "tags": [
+   "llms",
+   "foundations"
+  ],
+  "summary": "A one-hour talk on what LLMs are, how they're trained and where they're heading. The best first hour you can spend.",
+  "embed": "zjkBMFhNj_g",
+  "pro": false,
+  "pop": 99,
+  "path": null
+ },
+ {
+  "id": "cou-002",
+  "cat": "courses",
+  "title": "How I use LLMs",
+  "provider": "Andrej Karpathy (YouTube)",
+  "url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
+  "level": "Beginner",
+  "time": "2 hr",
+  "cost": "Free",
+  "tags": [
+   "llms",
+   "productivity"
+  ],
+  "summary": "A practical tour of everyday LLM use: picking a model, tools, files, voice and coding, with real examples.",
+  "embed": "EWvNQjAaOHw",
+  "pro": false,
+  "pop": 95,
+  "path": null
+ },
+ {
+  "id": "cou-003",
+  "cat": "courses",
+  "title": "Deep Dive into LLMs like ChatGPT",
+  "provider": "Andrej Karpathy (YouTube)",
+  "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+  "level": "Intermediate",
+  "time": "3.5 hr",
+  "cost": "Free",
+  "tags": [
+   "llms",
+   "training"
+  ],
+  "summary": "The full pipeline from internet text to a chat assistant, explained for a general audience.",
+  "embed": "7xTGNNLPyMI",
+  "pro": false,
+  "pop": 90,
+  "path": null
+ },
+ {
+  "id": "cou-004",
+  "cat": "courses",
+  "title": "But what is a neural network?",
+  "provider": "3Blue1Brown (YouTube)",
+  "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+  "level": "Beginner",
+  "time": "20 min",
+  "cost": "Free",
+  "tags": [
+   "foundations",
+   "maths"
+  ],
+  "summary": "A visual, intuitive explanation of neural networks, with no maths background needed.",
+  "embed": "aircAruvnKk",
+  "pro": false,
+  "pop": 88,
+  "path": null
+ },
+ {
+  "id": "cou-005",
+  "cat": "courses",
+  "title": "Transformers, the tech behind LLMs",
+  "provider": "3Blue1Brown (YouTube)",
+  "url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+  "level": "Beginner",
+  "time": "30 min",
+  "cost": "Free",
+  "tags": [
+   "llms",
+   "foundations"
+  ],
+  "summary": "An animated walk through how a transformer turns words into predictions.",
+  "embed": "wjZofJX0v4M",
+  "pro": false,
+  "pop": 86,
+  "path": null
+ },
+ {
+  "id": "cou-006",
+  "cat": "courses",
+  "title": "Elements of AI",
+  "provider": "University of Helsinki",
+  "url": "https://www.elementsofai.com/",
+  "level": "Beginner",
+  "time": "~30 hr",
+  "cost": "Free, with certificate",
+  "tags": [
+   "foundations",
+   "non-technical"
+  ],
+  "summary": "A gentle, non-technical introduction to what AI is and isn't, taken by millions of people.",
+  "embed": null,
+  "pro": false,
+  "pop": 80,
+  "path": null
+ },
+ {
+  "id": "cou-007",
+  "cat": "courses",
+  "title": "Claude 101 and AI Fluency courses",
+  "provider": "Anthropic Academy",
+  "url": "https://anthropic.skilljar.com/",
+  "level": "Beginner",
+  "time": "1 to 3 hr each",
+  "cost": "Free, with certificate",
+  "tags": [
+   "prompting",
+   "productivity",
+   "claude"
+  ],
+  "summary": "Short, free courses on using Claude for everyday work, with official certificates.",
+  "embed": null,
+  "pro": false,
+  "pop": 92,
+  "path": null
+ },
+ {
+  "id": "cou-008",
+  "cat": "courses",
+  "title": "Claude Code in Action",
+  "provider": "Anthropic Academy",
+  "url": "https://anthropic.skilljar.com/",
+  "level": "Intermediate",
+  "time": "~1 hr",
+  "cost": "Free, with certificate",
+  "tags": [
+   "coding",
+   "agents",
+   "claude"
+  ],
+  "summary": "Use an AI coding agent in your terminal: workflows, hooks and sub-agents.",
+  "embed": null,
+  "pro": false,
+  "pop": 89,
+  "path": null
+ },
+ {
+  "id": "cou-009",
+  "cat": "courses",
+  "title": "Introduction to Model Context Protocol",
+  "provider": "Anthropic Academy",
+  "url": "https://anthropic.skilljar.com/",
+  "level": "Intermediate",
+  "time": "~2 hr",
+  "cost": "Free, with certificate",
+  "tags": [
+   "agents",
+   "mcp"
+  ],
+  "summary": "Connect AI models to your own tools and data using MCP.",
+  "embed": null,
+  "pro": false,
+  "pop": 84,
+  "path": null
+ },
+ {
+  "id": "cou-010",
+  "cat": "courses",
+  "title": "AI Agents Course",
+  "provider": "Hugging Face",
+  "url": "https://huggingface.co/learn/agents-course",
+  "level": "Intermediate",
+  "time": "~4 weeks",
+  "cost": "Free, with certificate",
+  "tags": [
+   "agents",
+   "python"
+  ],
+  "summary": "Build and deploy agents with open-source frameworks, ending with a benchmark challenge.",
+  "embed": null,
+  "pro": false,
+  "pop": 91,
+  "path": null
+ },
+ {
+  "id": "cou-011",
+  "cat": "courses",
+  "title": "LLM Course",
+  "provider": "Hugging Face",
+  "url": "https://huggingface.co/learn/llm-course",
+  "level": "Intermediate",
+  "time": "~6 weeks",
+  "cost": "Free",
+  "tags": [
+   "llms",
+   "fine-tuning",
+   "python"
+  ],
+  "summary": "From NLP basics to fine-tuning and deploying models with the Hugging Face libraries.",
+  "embed": null,
+  "pro": false,
+  "pop": 87,
+  "path": null
+ },
+ {
+  "id": "cou-012",
+  "cat": "courses",
+  "title": "MCP Course",
+  "provider": "Hugging Face",
+  "url": "https://huggingface.co/learn/mcp-course",
+  "level": "Intermediate",
+  "time": "~3 weeks",
+  "cost": "Free, with certificate",
+  "tags": [
+   "agents",
+   "mcp"
+  ],
+  "summary": "Model Context Protocol in theory and practice, built with Anthropic.",
+  "embed": null,
+  "pro": false,
+  "pop": 83,
+  "path": null
+ },
+ {
+  "id": "cou-013",
+  "cat": "courses",
+  "title": "ChatGPT Prompt Engineering for Developers",
+  "provider": "DeepLearning.AI",
+  "url": "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
+  "level": "Beginner",
+  "time": "1.5 hr",
+  "cost": "Free videos, paid certificate",
+  "tags": [
+   "prompting",
+   "api"
+  ],
+  "summary": "Andrew Ng and OpenAI's Isa Fulford on prompting techniques for building with the API.",
+  "embed": null,
+  "pro": false,
+  "pop": 85,
+  "path": null
+ },
+ {
+  "id": "cou-014",
+  "cat": "courses",
+  "title": "Short courses catalogue",
+  "provider": "DeepLearning.AI",
+  "url": "https://learn.deeplearning.ai/",
+  "level": "Beginner to Advanced",
+  "time": "1 to 2 hr each",
+  "cost": "Free videos, paid certificate",
+  "tags": [
+   "agents",
+   "rag",
+   "evaluation"
+  ],
+  "summary": "Over a hundred one-to-two-hour courses on agents, RAG, evaluation and more.",
+  "embed": null,
+  "pro": false,
+  "pop": 82,
+  "path": null
+ },
+ {
+  "id": "cou-015",
+  "cat": "courses",
+  "title": "AI For Everyone",
+  "provider": "DeepLearning.AI on Coursera",
+  "url": "https://www.coursera.org/learn/ai-for-everyone",
+  "level": "Beginner",
+  "time": "~6 hr",
+  "cost": "Free preview, financial aid",
+  "tags": [
+   "non-technical",
+   "strategy"
+  ],
+  "summary": "What AI can and can't do for an organisation, with no code. Coursera now offers the first module free; financial aid covers the rest.",
+  "embed": null,
+  "pro": false,
+  "pop": 78,
+  "path": null
+ },
+ {
+  "id": "cou-016",
+  "cat": "courses",
+  "title": "Generative AI for Everyone",
+  "provider": "DeepLearning.AI on Coursera",
+  "url": "https://www.coursera.org/learn/generative-ai-for-everyone",
+  "level": "Beginner",
+  "time": "~5 hr",
+  "cost": "Free preview, financial aid",
+  "tags": [
+   "non-technical",
+   "llms"
+  ],
+  "summary": "How generative AI works and how to use it at work, taught by Andrew Ng.",
+  "embed": null,
+  "pro": false,
+  "pop": 77,
+  "path": null
+ },
+ {
+  "id": "cou-017",
+  "cat": "courses",
+  "title": "Prompt Engineering for ChatGPT",
+  "provider": "Vanderbilt University on Coursera",
+  "url": "https://www.coursera.org/learn/prompt-engineering",
+  "level": "Beginner",
+  "time": "~18 hr",
+  "cost": "Free preview, financial aid",
+  "tags": [
+   "prompting"
+  ],
+  "summary": "Prompt patterns for writing, analysis and problem solving.",
+  "embed": null,
+  "pro": false,
+  "pop": 70,
+  "path": null
+ },
+ {
+  "id": "cou-018",
+  "cat": "courses",
+  "title": "Machine Learning Specialization",
+  "provider": "Stanford and DeepLearning.AI on Coursera",
+  "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+  "level": "Intermediate",
+  "time": "~2 months",
+  "cost": "Free preview, financial aid",
+  "tags": [
+   "ml",
+   "maths",
+   "python"
+  ],
+  "summary": "The classic machine-learning foundation course, rebuilt in Python.",
+  "embed": null,
+  "pro": false,
+  "pop": 74,
+  "path": null
+ },
+ {
+  "id": "cou-019",
+  "cat": "courses",
+  "title": "Practical Deep Learning for Coders",
+  "provider": "fast.ai",
+  "url": "https://course.fast.ai/",
+  "level": "Intermediate",
+  "time": "~7 weeks",
+  "cost": "Free",
+  "tags": [
+   "ml",
+   "python"
+  ],
+  "summary": "Top-down, code-first deep learning that gets you training models from lesson one.",
+  "embed": null,
+  "pro": false,
+  "pop": 81,
+  "path": null
+ },
+ {
+  "id": "cou-020",
+  "cat": "courses",
+  "title": "CS50's Introduction to AI with Python",
+  "provider": "Harvard",
+  "url": "https://cs50.harvard.edu/ai/",
+  "level": "Intermediate",
+  "time": "7 weeks",
+  "cost": "Free",
+  "tags": [
+   "foundations",
+   "python"
+  ],
+  "summary": "Search, knowledge, optimisation, learning and neural networks, with projects.",
+  "embed": null,
+  "pro": false,
+  "pop": 79,
+  "path": null
+ },
+ {
+  "id": "cou-021",
+  "cat": "courses",
+  "title": "Introduction to Deep Learning (6.S191)",
+  "provider": "MIT",
+  "url": "https://introtodeeplearning.com/",
+  "level": "Intermediate",
+  "time": "10 lectures",
+  "cost": "Free",
+  "tags": [
+   "ml",
+   "foundations"
+  ],
+  "summary": "MIT's yearly-updated deep learning course with lectures and Colab labs.",
+  "embed": null,
+  "pro": false,
+  "pop": 76,
+  "path": null
+ },
+ {
+  "id": "cou-022",
+  "cat": "courses",
+  "title": "Neural Networks: Zero to Hero",
+  "provider": "Andrej Karpathy",
+  "url": "https://karpathy.ai/zero-to-hero.html",
+  "level": "Advanced",
+  "time": "~20 hr",
+  "cost": "Free",
+  "tags": [
+   "llms",
+   "python",
+   "training"
+  ],
+  "summary": "Build neural networks and a GPT from scratch, line by line.",
+  "embed": null,
+  "pro": false,
+  "pop": 90,
+  "path": null
+ },
+ {
+  "id": "cou-023",
+  "cat": "courses",
+  "title": "Generative AI for Beginners",
+  "provider": "Microsoft (GitHub)",
+  "url": "https://github.com/microsoft/generative-ai-for-beginners",
+  "level": "Beginner",
+  "time": "21 lessons",
+  "cost": "Free",
+  "tags": [
+   "llms",
+   "apps"
+  ],
+  "summary": "Lessons on building generative AI apps, with code in Python and TypeScript.",
+  "embed": null,
+  "pro": false,
+  "pop": 75,
+  "path": null
+ },
+ {
+  "id": "cou-024",
+  "cat": "courses",
+  "title": "AI Agents for Beginners",
+  "provider": "Microsoft (GitHub)",
+  "url": "https://github.com/microsoft/ai-agents-for-beginners",
+  "level": "Beginner",
+  "time": "~12 lessons",
+  "cost": "Free",
+  "tags": [
+   "agents"
+  ],
+  "summary": "Agent design patterns, tool use and multi-agent systems, explained step by step.",
+  "embed": null,
+  "pro": false,
+  "pop": 73,
+  "path": null
+ },
+ {
+  "id": "cou-025",
+  "cat": "courses",
+  "title": "Kaggle Learn",
+  "provider": "Kaggle",
+  "url": "https://www.kaggle.com/learn",
+  "level": "Beginner",
+  "time": "Hours each",
+  "cost": "Free, with certificate",
+  "tags": [
+   "ml",
+   "python",
+   "data"
+  ],
+  "summary": "Bite-sized, hands-on courses in Python, data and machine learning in the browser.",
+  "embed": null,
+  "pro": false,
+  "pop": 72,
+  "path": null
+ },
+ {
+  "id": "cou-026",
+  "cat": "courses",
+  "title": "Machine Learning Crash Course",
+  "provider": "Google",
+  "url": "https://developers.google.com/machine-learning/crash-course",
+  "level": "Beginner",
+  "time": "~15 hr",
+  "cost": "Free",
+  "tags": [
+   "ml"
+  ],
+  "summary": "Google's fast introduction to machine learning concepts, with interactive exercises.",
+  "embed": null,
+  "pro": false,
+  "pop": 71,
+  "path": null
+ },
+ {
+  "id": "cou-027",
+  "cat": "courses",
+  "title": "ChatGPT: Learn the Basics",
+  "provider": "Udemy",
+  "url": "https://www.udemy.com/course/chatgpt-learn-the-basics/",
+  "level": "Beginner",
+  "time": "Short",
+  "cost": "Free at time of listing",
+  "tags": [
+   "prompting",
+   "non-technical"
+  ],
+  "summary": "A beginner course on using ChatGPT effectively. Udemy prices change, so check before enrolling.",
+  "embed": null,
+  "pro": false,
+  "pop": 55,
+  "path": null
+ },
+ {
+  "id": "cou-028",
+  "cat": "courses",
+  "title": "Natural Language Processing with Deep Learning (CS224N)",
+  "provider": "Stanford",
+  "url": "https://web.stanford.edu/class/cs224n/",
+  "level": "Advanced",
+  "time": "~10 weeks",
+  "cost": "Free lectures",
+  "tags": [
+   "llms",
+   "nlp",
+   "maths"
+  ],
+  "summary": "Stanford's NLP course, from word vectors to transformers and LLMs.",
+  "embed": null,
+  "pro": false,
+  "pop": 70,
+  "path": null
+ },
+ {
+  "id": "boo-029",
+  "cat": "books",
+  "title": "Dive into Deep Learning",
+  "provider": "Zhang, Lipton, Li, Smola",
+  "url": "https://d2l.ai/",
+  "level": "Intermediate",
+  "time": "Book",
+  "cost": "Free online",
+  "tags": [
+   "ml",
+   "python"
+  ],
+  "summary": "An interactive textbook where every chapter is runnable code.",
+  "embed": null,
+  "pro": false,
+  "pop": 85,
+  "path": null
+ },
+ {
+  "id": "boo-030",
+  "cat": "books",
+  "title": "Understanding Deep Learning",
+  "provider": "Simon J.D. Prince",
+  "url": "https://udlbook.github.io/udlbook/",
+  "level": "Intermediate",
+  "time": "Book",
+  "cost": "Free PDF",
+  "tags": [
+   "ml",
+   "maths"
+  ],
+  "summary": "A clear, modern deep learning textbook with excellent figures and notebooks.",
+  "embed": null,
+  "pro": false,
+  "pop": 88,
+  "path": null
+ },
+ {
+  "id": "boo-031",
+  "cat": "books",
+  "title": "Deep Learning",
+  "provider": "Goodfellow, Bengio, Courville",
+  "url": "https://www.deeplearningbook.org/",
+  "level": "Advanced",
+  "time": "Book",
+  "cost": "Free online",
+  "tags": [
+   "ml",
+   "maths"
+  ],
+  "summary": "The classic reference on the theory of deep learning.",
+  "embed": null,
+  "pro": false,
+  "pop": 80,
+  "path": null
+ },
+ {
+  "id": "boo-032",
+  "cat": "books",
+  "title": "Speech and Language Processing",
+  "provider": "Jurafsky and Martin",
+  "url": "https://web.stanford.edu/~jurafsky/slp3/",
+  "level": "Advanced",
+  "time": "Book",
+  "cost": "Free draft",
+  "tags": [
+   "nlp",
+   "llms"
+  ],
+  "summary": "The standard NLP textbook, with up-to-date chapters on transformers and LLMs.",
+  "embed": null,
+  "pro": false,
+  "pop": 76,
+  "path": null
+ },
+ {
+  "id": "boo-033",
+  "cat": "books",
+  "title": "The Little Book of Deep Learning",
+  "provider": "François Fleuret",
+  "url": "https://fleuret.org/francois/lbdl.html",
+  "level": "Intermediate",
+  "time": "~150 pages",
+  "cost": "Free PDF",
+  "tags": [
+   "ml"
+  ],
+  "summary": "A short, dense overview of deep learning, sized for a phone screen.",
+  "embed": null,
+  "pro": false,
+  "pop": 78,
+  "path": null
+ },
+ {
+  "id": "boo-034",
+  "cat": "books",
+  "title": "Mathematics for Machine Learning",
+  "provider": "Deisenroth, Faisal, Ong",
+  "url": "https://mml-book.github.io/",
+  "level": "Intermediate",
+  "time": "Book",
+  "cost": "Free PDF",
+  "tags": [
+   "maths"
+  ],
+  "summary": "The linear algebra, calculus and probability you need for ML, in one place.",
+  "embed": null,
+  "pro": false,
+  "pop": 74,
+  "path": null
+ },
+ {
+  "id": "boo-035",
+  "cat": "books",
+  "title": "Neural Networks and Deep Learning",
+  "provider": "Michael Nielsen",
+  "url": "http://neuralnetworksanddeeplearning.com/",
+  "level": "Beginner",
+  "time": "Book",
+  "cost": "Free online",
+  "tags": [
+   "ml",
+   "foundations"
+  ],
+  "summary": "A friendly, hands-on book that builds intuition before maths.",
+  "embed": null,
+  "pro": false,
+  "pop": 72,
+  "path": null
+ },
+ {
+  "id": "boo-036",
+  "cat": "books",
+  "title": "Probabilistic Machine Learning",
+  "provider": "Kevin Murphy",
+  "url": "https://probml.github.io/pml-book/",
+  "level": "Advanced",
+  "time": "2 books",
+  "cost": "Free PDF",
+  "tags": [
+   "ml",
+   "maths"
+  ],
+  "summary": "A comprehensive reference on machine learning from a probabilistic view.",
+  "embed": null,
+  "pro": false,
+  "pop": 65,
+  "path": null
+ },
+ {
+  "id": "gui-037",
+  "cat": "guides",
+  "title": "Prompt engineering overview",
+  "provider": "Anthropic",
+  "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+  "level": "Beginner",
+  "time": "Guide",
+  "cost": "Free",
+  "tags": [
+   "prompting",
+   "claude"
+  ],
+  "summary": "Anthropic's official techniques: clarity, examples, XML tags, chaining and more.",
+  "embed": null,
+  "pro": false,
+  "pop": 90,
+  "path": null
+ },
+ {
+  "id": "gui-038",
+  "cat": "guides",
+  "title": "Interactive prompt engineering tutorial",
+  "provider": "Anthropic (GitHub)",
+  "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+  "level": "Beginner",
+  "time": "9 chapters",
+  "cost": "Free",
+  "tags": [
+   "prompting"
+  ],
+  "summary": "Step-by-step notebooks with exercises that teach prompting by doing.",
+  "embed": null,
+  "pro": false,
+  "pop": 84,
+  "path": null
+ },
+ {
+  "id": "gui-039",
+  "cat": "guides",
+  "title": "Building effective agents",
+  "provider": "Anthropic",
+  "url": "https://www.anthropic.com/engineering/building-effective-agents",
+  "level": "Intermediate",
+  "time": "Article",
+  "cost": "Free",
+  "tags": [
+   "agents"
+  ],
+  "summary": "When to use agents versus simple workflows, and the patterns that work in practice.",
+  "embed": null,
+  "pro": false,
+  "pop": 88,
+  "path": null
+ },
+ {
+  "id": "gui-040",
+  "cat": "guides",
+  "title": "Prompt engineering guide",
+  "provider": "OpenAI",
+  "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+  "level": "Beginner",
+  "time": "Guide",
+  "cost": "Free",
+  "tags": [
+   "prompting"
+  ],
+  "summary": "OpenAI's official advice on getting better results from its models.",
+  "embed": null,
+  "pro": false,
+  "pop": 80,
+  "path": null
+ },
+ {
+  "id": "gui-041",
+  "cat": "guides",
+  "title": "OpenAI Cookbook",
+  "provider": "OpenAI",
+  "url": "https://cookbook.openai.com/",
+  "level": "Intermediate",
+  "time": "Recipes",
+  "cost": "Free",
+  "tags": [
+   "api",
+   "apps"
+  ],
+  "summary": "Worked code examples for common tasks with the OpenAI API.",
+  "embed": null,
+  "pro": false,
+  "pop": 78,
+  "path": null
+ },
+ {
+  "id": "gui-042",
+  "cat": "guides",
+  "title": "Prompting strategies",
+  "provider": "Google AI for Developers",
+  "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+  "level": "Beginner",
+  "time": "Guide",
+  "cost": "Free",
+  "tags": [
+   "prompting",
+   "gemini"
+  ],
+  "summary": "Google's guidance for prompting Gemini models.",
+  "embed": null,
+  "pro": false,
+  "pop": 70,
+  "path": null
+ },
+ {
+  "id": "gui-043",
+  "cat": "guides",
+  "title": "Prompt Engineering Guide",
+  "provider": "DAIR.AI",
+  "url": "https://www.promptingguide.ai/",
+  "level": "Beginner",
+  "time": "Guide",
+  "cost": "Free",
+  "tags": [
+   "prompting"
+  ],
+  "summary": "A community guide to prompting techniques, from basics to agents.",
+  "embed": null,
+  "pro": false,
+  "pop": 76,
+  "path": null
+ },
+ {
+  "id": "gui-044",
+  "cat": "guides",
+  "title": "LLM Powered Autonomous Agents",
+  "provider": "Lilian Weng",
+  "url": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+  "level": "Advanced",
+  "time": "Article",
+  "cost": "Free",
+  "tags": [
+   "agents"
+  ],
+  "summary": "An influential deep dive into planning, memory and tool use in agents.",
+  "embed": null,
+  "pro": false,
+  "pop": 74,
+  "path": null
+ },
+ {
+  "id": "gui-045",
+  "cat": "guides",
+  "title": "Patterns for Building LLM-based Systems",
+  "provider": "Eugene Yan",
+  "url": "https://eugeneyan.com/writing/llm-patterns/",
+  "level": "Intermediate",
+  "time": "Article",
+  "cost": "Free",
+  "tags": [
+   "apps",
+   "evaluation"
+  ],
+  "summary": "Evals, RAG, guardrails, caching and more, explained with examples.",
+  "embed": null,
+  "pro": false,
+  "pop": 73,
+  "path": null
+ },
+ {
+  "id": "gui-046",
+  "cat": "guides",
+  "title": "What We Learned from a Year of Building with LLMs",
+  "provider": "Applied LLMs",
+  "url": "https://applied-llms.org/",
+  "level": "Intermediate",
+  "time": "Article",
+  "cost": "Free",
+  "tags": [
+   "apps",
+   "evaluation"
+  ],
+  "summary": "Hard-won lessons from practitioners on shipping LLM products.",
+  "embed": null,
+  "pro": false,
+  "pop": 72,
+  "path": null
+ },
+ {
+  "id": "com-047",
+  "cat": "communities",
+  "title": "r/LocalLLaMA",
+  "provider": "Reddit",
+  "url": "https://www.reddit.com/r/LocalLLaMA/",
+  "level": "Intermediate",
+  "time": "Community",
+  "cost": "Free",
+  "tags": [
+   "open models",
+   "inference"
+  ],
+  "summary": "The busiest community for running and fine-tuning open models yourself.",
+  "embed": null,
+  "pro": false,
+  "pop": 86,
+  "path": null
+ },
+ {
+  "id": "com-048",
+  "cat": "communities",
+  "title": "r/MachineLearning",
+  "provider": "Reddit",
+  "url": "https://www.reddit.com/r/MachineLearning/",
+  "level": "Advanced",
+  "time": "Community",
+  "cost": "Free",
+  "tags": [
+   "research"
+  ],
+  "summary": "Research papers and discussion, with a strong academic slant.",
+  "embed": null,
+  "pro": false,
+  "pop": 80,
+  "path": null
+ },
+ {
+  "id": "com-049",
+  "cat": "communities",
+  "title": "r/PromptEngineering",
+  "provider": "Reddit",
+  "url": "https://www.reddit.com/r/PromptEngineering/",
+  "level": "Beginner",
+  "time": "Community",
+  "cost": "Free",
+  "tags": [
+   "prompting"
+  ],
+  "summary": "People sharing prompts, techniques and what didn't work.",
+  "embed": null,
+  "pro": false,
+  "pop": 70,
+  "path": null
+ },
+ {
+  "id": "com-050",
+  "cat": "communities",
+  "title": "r/ClaudeAI",
+  "provider": "Reddit",
+  "url": "https://www.reddit.com/r/ClaudeAI/",
+  "level": "Beginner",
+  "time": "Community",
+  "cost": "Free",
+  "tags": [
+   "claude",
+   "productivity"
+  ],
+  "summary": "Tips, workflows and news from people using Claude every day.",
+  "embed": null,
+  "pro": false,
+  "pop": 72,
+  "path": null
+ },
+ {
+  "id": "com-051",
+  "cat": "communities",
+  "title": "r/learnmachinelearning",
+  "provider": "Reddit",
+  "url": "https://www.reddit.com/r/learnmachinelearning/",
+  "level": "Beginner",
+  "time": "Community",
+  "cost": "Free",
+  "tags": [
+   "ml"
+  ],
+  "summary": "A supportive place to ask beginner questions about ML.",
+  "embed": null,
+  "pro": false,
+  "pop": 68,
+  "path": null
+ },
+ {
+  "id": "com-052",
+  "cat": "communities",
+  "title": "Hugging Face Forums",
+  "provider": "Hugging Face",
+  "url": "https://discuss.huggingface.co/",
+  "level": "Intermediate",
+  "time": "Forum",
+  "cost": "Free",
+  "tags": [
+   "open models",
+   "courses"
+  ],
+  "summary": "Official help forum, including threads for each Hugging Face course chapter.",
+  "embed": null,
+  "pro": false,
+  "pop": 74,
+  "path": null
+ },
+ {
+  "id": "com-053",
+  "cat": "communities",
+  "title": "Hugging Face Daily Papers",
+  "provider": "Hugging Face",
+  "url": "https://huggingface.co/papers",
+  "level": "Advanced",
+  "time": "Daily feed",
+  "cost": "Free",
+  "tags": [
+   "research"
+  ],
+  "summary": "The day's notable AI papers, upvoted and discussed by the community.",
+  "embed": null,
+  "pro": false,
+  "pop": 82,
+  "path": null
+ },
+ {
+  "id": "com-054",
+  "cat": "communities",
+  "title": "Kaggle Discussions",
+  "provider": "Kaggle",
+  "url": "https://www.kaggle.com/discussions",
+  "level": "Intermediate",
+  "time": "Forum",
+  "cost": "Free",
+  "tags": [
+   "data",
+   "ml"
+  ],
+  "summary": "Practical discussion around competitions, datasets and notebooks.",
+  "embed": null,
+  "pro": false,
+  "pop": 64,
+  "path": null
+ },
+ {
+  "id": "new-055",
+  "cat": "newsletters",
+  "title": "The Batch",
+  "provider": "DeepLearning.AI",
+  "url": "https://www.deeplearning.ai/the-batch/",
+  "level": "Beginner",
+  "time": "Weekly",
+  "cost": "Free",
+  "tags": [
+   "news"
+  ],
+  "summary": "Andrew Ng's weekly letter plus the AI news that matters, explained.",
+  "embed": null,
+  "pro": false,
+  "pop": 85,
+  "path": null
+ },
+ {
+  "id": "new-056",
+  "cat": "newsletters",
+  "title": "Import AI",
+  "provider": "Jack Clark",
+  "url": "https://jack-clark.net/",
+  "level": "Advanced",
+  "time": "Weekly",
+  "cost": "Free",
+  "tags": [
+   "research",
+   "policy"
+  ],
+  "summary": "Research summaries with a sharp eye on policy and long-term impact.",
+  "embed": null,
+  "pro": false,
+  "pop": 82,
+  "path": null
+ },
+ {
+  "id": "new-057",
+  "cat": "newsletters",
+  "title": "Latent Space",
+  "provider": "swyx and Alessio",
+  "url": "https://www.latent.space/",
+  "level": "Advanced",
+  "time": "Weekly",
+  "cost": "Free",
+  "tags": [
+   "engineering",
+   "agents"
+  ],
+  "summary": "The AI engineer's newsletter and podcast, with in-depth interviews.",
+  "embed": null,
+  "pro": false,
+  "pop": 84,
+  "path": null
+ },
+ {
+  "id": "new-058",
+  "cat": "newsletters",
+  "title": "Interconnects",
+  "provider": "Nathan Lambert",
+  "url": "https://www.interconnects.ai/",
+  "level": "Advanced",
+  "time": "Weekly",
+  "cost": "Free, paid tier",
+  "tags": [
+   "research",
+   "post-training"
+  ],
+  "summary": "Thoughtful analysis of open models, post-training and the research landscape.",
+  "embed": null,
+  "pro": false,
+  "pop": 80,
+  "path": null
+ },
+ {
+  "id": "new-059",
+  "cat": "newsletters",
+  "title": "Ahead of AI",
+  "provider": "Sebastian Raschka",
+  "url": "https://magazine.sebastianraschka.com/",
+  "level": "Advanced",
+  "time": "Monthly",
+  "cost": "Free, paid tier",
+  "tags": [
+   "research",
+   "llms"
+  ],
+  "summary": "Clear explanations of the latest LLM research, with code.",
+  "embed": null,
+  "pro": false,
+  "pop": 81,
+  "path": null
+ },
+ {
+  "id": "new-060",
+  "cat": "newsletters",
+  "title": "Simon Willison's Weblog",
+  "provider": "Simon Willison",
+  "url": "https://simonwillison.net/",
+  "level": "Intermediate",
+  "time": "Near daily",
+  "cost": "Free",
+  "tags": [
+   "engineering",
+   "tools"
+  ],
+  "summary": "Hands-on notes on new models and tools from a prolific builder.",
+  "embed": null,
+  "pro": false,
+  "pop": 83,
+  "path": null
+ },
+ {
+  "id": "new-061",
+  "cat": "newsletters",
+  "title": "SemiAnalysis",
+  "provider": "SemiAnalysis",
+  "url": "https://semianalysis.com/",
+  "level": "Advanced",
+  "time": "Weekly",
+  "cost": "Free, paid tier",
+  "tags": [
+   "chips",
+   "compute"
+  ],
+  "summary": "Deep industry analysis of semiconductors, data centres and AI compute.",
+  "embed": null,
+  "pro": false,
+  "pop": 78,
+  "path": null
+ },
+ {
+  "id": "new-062",
+  "cat": "newsletters",
+  "title": "Last Week in AI",
+  "provider": "Last Week in AI",
+  "url": "https://lastweekin.ai/",
+  "level": "Beginner",
+  "time": "Weekly",
+  "cost": "Free",
+  "tags": [
+   "news"
+  ],
+  "summary": "A friendly weekly roundup of AI news and research.",
+  "embed": null,
+  "pro": false,
+  "pop": 66,
+  "path": null
+ },
+ {
+  "id": "new-063",
+  "cat": "newsletters",
+  "title": "Ben's Bites",
+  "provider": "Ben Tossell",
+  "url": "https://www.bensbites.com/",
+  "level": "Beginner",
+  "time": "Daily",
+  "cost": "Free",
+  "tags": [
+   "news",
+   "tools"
+  ],
+  "summary": "Short daily digest of AI products and news for builders.",
+  "embed": null,
+  "pro": false,
+  "pop": 68,
+  "path": null
+ },
+ {
+  "id": "new-064",
+  "cat": "newsletters",
+  "title": "TLDR AI",
+  "provider": "TLDR",
+  "url": "https://tldr.tech/ai",
+  "level": "Beginner",
+  "time": "Daily",
+  "cost": "Free",
+  "tags": [
+   "news"
+  ],
+  "summary": "A five-minute daily summary of AI news and papers.",
+  "embed": null,
+  "pro": false,
+  "pop": 67,
+  "path": null
+ },
+ {
+  "id": "tec-065",
+  "cat": "technical",
+  "title": "Transformer Circuits Thread",
+  "provider": "Anthropic",
+  "url": "https://transformer-circuits.pub/",
+  "level": "Advanced",
+  "time": "Series",
+  "cost": "Pro study path",
+  "tags": [
+   "interpretability"
+  ],
+  "summary": "Anthropic's research series on reverse-engineering how transformers compute. Our path orders the papers and adds plain-English notes.",
+  "embed": null,
+  "pro": true,
+  "pop": 90,
+  "path": "Interpretability"
+ },
+ {
+  "id": "tec-066",
+  "cat": "technical",
+  "title": "Getting started in mechanistic interpretability",
+  "provider": "Neel Nanda",
+  "url": "https://www.neelnanda.io/mechanistic-interpretability/getting-started",
+  "level": "Advanced",
+  "time": "Guide",
+  "cost": "Pro study path",
+  "tags": [
+   "interpretability"
+  ],
+  "summary": "A practical starting guide, with our week-by-week plan and exercises.",
+  "embed": null,
+  "pro": true,
+  "pop": 86,
+  "path": "Interpretability"
+ },
+ {
+  "id": "tec-067",
+  "cat": "technical",
+  "title": "ARENA curriculum",
+  "provider": "ARENA",
+  "url": "https://www.arena.education/",
+  "level": "Advanced",
+  "time": "~4 weeks",
+  "cost": "Pro study path",
+  "tags": [
+   "interpretability"
+  ],
+  "summary": "Hands-on alignment and interpretability exercises; we pair each chapter with tutor prompts.",
+  "embed": null,
+  "pro": true,
+  "pop": 80,
+  "path": "Interpretability"
+ },
+ {
+  "id": "tec-068",
+  "cat": "technical",
+  "title": "TransformerLens",
+  "provider": "TransformerLens (GitHub)",
+  "url": "https://github.com/TransformerLensOrg/TransformerLens",
+  "level": "Advanced",
+  "time": "Library",
+  "cost": "Pro study path",
+  "tags": [
+   "interpretability"
+  ],
+  "summary": "The standard library for poking inside models, with our starter notebook.",
+  "embed": null,
+  "pro": true,
+  "pop": 78,
+  "path": "Interpretability"
+ },
+ {
+  "id": "tec-069",
+  "cat": "technical",
+  "title": "Distill",
+  "provider": "Distill (archive)",
+  "url": "https://distill.pub/",
+  "level": "Intermediate",
+  "time": "Articles",
+  "cost": "Pro study path",
+  "tags": [
+   "interpretability"
+  ],
+  "summary": "Beautiful interactive explanations of how neural networks work inside.",
+  "embed": null,
+  "pro": true,
+  "pop": 74,
+  "path": "Interpretability"
+ },
+ {
+  "id": "tec-070",
+  "cat": "technical",
+  "title": "Efficient Memory Management for LLM Serving (PagedAttention)",
+  "provider": "Kwon et al., arXiv",
+  "url": "https://arxiv.org/abs/2309.06180",
+  "level": "Advanced",
+  "time": "Paper",
+  "cost": "Pro study path",
+  "tags": [
+   "inference"
+  ],
+  "summary": "The idea behind vLLM's throughput gains, with our annotated summary.",
+  "embed": null,
+  "pro": true,
+  "pop": 84,
+  "path": "Inference"
+ },
+ {
+  "id": "tec-071",
+  "cat": "technical",
+  "title": "FlashAttention",
+  "provider": "Dao et al., arXiv",
+  "url": "https://arxiv.org/abs/2205.14135",
+  "level": "Advanced",
+  "time": "Paper",
+  "cost": "Pro study path",
+  "tags": [
+   "inference"
+  ],
+  "summary": "IO-aware exact attention: why memory, not maths, is the bottleneck.",
+  "embed": null,
+  "pro": true,
+  "pop": 83,
+  "path": "Inference"
+ },
+ {
+  "id": "tec-072",
+  "cat": "technical",
+  "title": "Fast Inference via Speculative Decoding",
+  "provider": "Leviathan et al., arXiv",
+  "url": "https://arxiv.org/abs/2211.17192",
+  "level": "Advanced",
+  "time": "Paper",
+  "cost": "Pro study path",
+  "tags": [
+   "inference"
+  ],
+  "summary": "How a small draft model speeds up a large one without changing its outputs.",
+  "embed": null,
+  "pro": true,
+  "pop": 76,
+  "path": "Inference"
+ },
+ {
+  "id": "tec-073",
+  "cat": "technical",
+  "title": "vLLM documentation",
+  "provider": "vLLM",
+  "url": "https://docs.vllm.ai/",
+  "level": "Intermediate",
+  "time": "Docs",
+  "cost": "Pro study path",
+  "tags": [
+   "inference"
+  ],
+  "summary": "Serve open models fast; our lab walks through a benchmark on one GPU.",
+  "embed": null,
+  "pro": true,
+  "pop": 80,
+  "path": "Inference"
+ },
+ {
+  "id": "tec-074",
+  "cat": "technical",
+  "title": "Making Deep Learning Go Brrrr",
+  "provider": "Horace He",
+  "url": "https://horace.io/brrr_intro.html",
+  "level": "Intermediate",
+  "time": "Article",
+  "cost": "Pro study path",
+  "tags": [
+   "inference"
+  ],
+  "summary": "Compute, memory bandwidth and overhead: the mental model for performance.",
+  "embed": null,
+  "pro": true,
+  "pop": 82,
+  "path": "Inference"
+ },
+ {
+  "id": "tec-075",
+  "cat": "technical",
+  "title": "How to Scale Your Model",
+  "provider": "Google DeepMind",
+  "url": "https://jax-ml.github.io/scaling-book/",
+  "level": "Advanced",
+  "time": "Book",
+  "cost": "Pro study path",
+  "tags": [
+   "compute and scaling"
+  ],
+  "summary": "Free book on parallelism and TPU/GPU scaling. Our path adds summaries per chapter.",
+  "embed": null,
+  "pro": true,
+  "pop": 88,
+  "path": "Compute and scaling"
+ },
+ {
+  "id": "tec-076",
+  "cat": "technical",
+  "title": "The Ultra-Scale Playbook",
+  "provider": "Hugging Face",
+  "url": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+  "level": "Advanced",
+  "time": "Book",
+  "cost": "Pro study path",
+  "tags": [
+   "compute and scaling"
+  ],
+  "summary": "Training LLMs on GPU clusters: data, tensor, pipeline and context parallelism.",
+  "embed": null,
+  "pro": true,
+  "pop": 86,
+  "path": "Compute and scaling"
+ },
+ {
+  "id": "tec-077",
+  "cat": "technical",
+  "title": "Scaling Laws for Neural Language Models",
+  "provider": "Kaplan et al., arXiv",
+  "url": "https://arxiv.org/abs/2001.08361",
+  "level": "Advanced",
+  "time": "Paper",
+  "cost": "Pro study path",
+  "tags": [
+   "compute and scaling"
+  ],
+  "summary": "The original scaling-laws paper, with our explainer.",
+  "embed": null,
+  "pro": true,
+  "pop": 78,
+  "path": "Compute and scaling"
+ },
+ {
+  "id": "tec-078",
+  "cat": "technical",
+  "title": "Training Compute-Optimal LLMs (Chinchilla)",
+  "provider": "Hoffmann et al., arXiv",
+  "url": "https://arxiv.org/abs/2203.15556",
+  "level": "Advanced",
+  "time": "Paper",
+  "cost": "Pro study path",
+  "tags": [
+   "compute and scaling"
+  ],
+  "summary": "Why model size and data should grow together.",
+  "embed": null,
+  "pro": true,
+  "pop": 77,
+  "path": "Compute and scaling"
+ },
+ {
+  "id": "tec-079",
+  "cat": "technical",
+  "title": "Epoch AI data and research",
+  "provider": "Epoch AI",
+  "url": "https://epoch.ai/",
+  "level": "Intermediate",
+  "time": "Datasets",
+  "cost": "Pro study path",
+  "tags": [
+   "compute and scaling"
+  ],
+  "summary": "Trends in compute, data and model size, with charts we use in sessions.",
+  "embed": null,
+  "pro": true,
+  "pop": 75,
+  "path": "Compute and scaling"
+ },
+ {
+  "id": "tec-080",
+  "cat": "technical",
+  "title": "GPU MODE lectures",
+  "provider": "GPU MODE (GitHub)",
+  "url": "https://github.com/gpu-mode/lectures",
+  "level": "Advanced",
+  "time": "Lecture series",
+  "cost": "Pro study path",
+  "tags": [
+   "chips and hardware"
+  ],
+  "summary": "Community lectures on CUDA, Triton and kernel optimisation.",
+  "embed": null,
+  "pro": true,
+  "pop": 84,
+  "path": "Chips and hardware"
+ },
+ {
+  "id": "tec-081",
+  "cat": "technical",
+  "title": "CUDA C++ Programming Guide",
+  "provider": "NVIDIA",
+  "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+  "level": "Advanced",
+  "time": "Docs",
+  "cost": "Pro study path",
+  "tags": [
+   "chips and hardware"
+  ],
+  "summary": "The reference for GPU programming; our path picks the chapters that matter for ML.",
+  "embed": null,
+  "pro": true,
+  "pop": 76,
+  "path": "Chips and hardware"
+ },
+ {
+  "id": "tec-082",
+  "cat": "technical",
+  "title": "TinyML and Efficient Deep Learning (6.5940)",
+  "provider": "MIT Han Lab",
+  "url": "https://efficientml.ai/",
+  "level": "Advanced",
+  "time": "Course",
+  "cost": "Pro study path",
+  "tags": [
+   "chips and hardware"
+  ],
+  "summary": "Quantisation, pruning and efficient hardware, with lectures and labs.",
+  "embed": null,
+  "pro": true,
+  "pop": 80,
+  "path": "Chips and hardware"
+ },
+ {
+  "id": "tec-083",
+  "cat": "technical",
+  "title": "Tiny Tapeout",
+  "provider": "Tiny Tapeout",
+  "url": "https://tinytapeout.com/",
+  "level": "Intermediate",
+  "time": "Project",
+  "cost": "Pro study path",
+  "tags": [
+   "chips and hardware"
+  ],
+  "summary": "Design your own chip and get it manufactured; we run a cohort project around it.",
+  "embed": null,
+  "pro": true,
+  "pop": 78,
+  "path": "Chips and hardware"
+ },
+ {
+  "id": "tec-084",
+  "cat": "technical",
+  "title": "Chips and Cheese",
+  "provider": "Chips and Cheese",
+  "url": "https://chipsandcheese.com/",
+  "level": "Advanced",
+  "time": "Articles",
+  "cost": "Pro study path",
+  "tags": [
+   "chips and hardware"
+  ],
+  "summary": "Detailed microarchitecture deep dives on CPUs and GPUs.",
+  "embed": null,
+  "pro": true,
+  "pop": 74,
+  "path": "Chips and hardware"
+ }
+]

@@ -67,6 +67,8 @@ model User {
   wizardCohorts Cohort[]         @relation("CohortWizard")
   cmsEntries    CmsEntry[]       @relation("EntryCreator")
   privacyRequests PrivacyRequest[]
+  subscriptions   Subscription[]
+  hadTrial        Boolean          @default(false)
 
   @@index([role, status])
 }
@@ -450,7 +452,9 @@ model Lead {
   email      String   @db.Citext
   phone      String?
   company    String?
-  program    String
+  program    String // foundation | full | executive | partner | smb | pro | cohort
+  interest   String? // small business: check | consultation | starter
+  details    Json     @default("{}") // e.g. chosen builds, team size
   background String
   source     String   @default("website")
   utm        Json     @default("{}")
@@ -464,17 +468,57 @@ model Lead {
 }
 
 model Payment {
-  id               String     @id @default(uuid()) @db.Uuid
-  enrollmentId     String     @db.Uuid
-  enrollment       Enrollment @relation(fields: [enrollmentId], references: [id])
-  razorpayOrderId  String     @unique
-  razorpayPaymentId String?   @unique
-  amountPaise      Int
-  status           String     @default("created") // created | paid | failed | refunded
-  invoiceNumber    String?    @unique
-  raw              Json?
-  createdAt        DateTime   @default(now())
-  updatedAt        DateTime   @updatedAt
+  id                String      @id @default(uuid()) @db.Uuid
+  userId            String?     @db.Uuid
+  enrollmentId      String?     @db.Uuid
+  enrollment        Enrollment? @relation(fields: [enrollmentId], references: [id])
+  subscriptionId    String?     @db.Uuid
+  kind              String      @default("program") // program | installment | subscription | service
+  item              String // plan or service id, e.g. "cohort", "consultation"
+  currency          String      @default("INR") // INR | USD
+  razorpayOrderId   String?     @unique
+  razorpayPaymentId String?     @unique
+  amountMinor       Int // paise or cents
+  taxMinor          Int         @default(0)
+  billingCountry    String?
+  gstin             String?
+  status            String      @default("created") // created | paid | failed | refunded
+  invoiceNumber     String?     @unique
+  raw               Json?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  PENDING
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  EXPIRED
+}
+
+/// Pro, Teams and instalment plans. One row per subscription; trials are rows with status TRIALING and no provider id.
+model Subscription {
+  id                     String             @id @default(uuid()) @db.Uuid
+  userId                 String             @db.Uuid
+  user                   User               @relation(fields: [userId], references: [id])
+  plan                   String // pro | teams | cohort | executive (cohort/executive grant 12 months of Pro)
+  interval               String? // month | year | installment
+  currency               String             @default("USD")
+  seats                  Int                @default(1)
+  status                 SubscriptionStatus @default(PENDING)
+  trialEndsAt            DateTime?
+  currentPeriodEnd       DateTime?
+  graceEndsAt            DateTime?
+  cancelAtPeriodEnd      Boolean            @default(false)
+  razorpaySubscriptionId String?            @unique
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+
+  @@index([userId, status])
 }
 
 /// Processed webhook IDs for idempotency

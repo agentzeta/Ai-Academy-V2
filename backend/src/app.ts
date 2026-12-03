@@ -20,7 +20,8 @@ import { careersRouter } from "./modules/careers/careers.routes.js";
 import { cmsRouter } from "./modules/cms/cms.routes.js";
 import { leadsRouter } from "./modules/leads/leads.routes.js";
 import { privacyRouter } from "./modules/privacy/privacy.routes.js";
-import { paymentsRouter } from "./modules/payments/payments.routes.js";
+import { billingRouter } from "./modules/billing/billing.routes.js";
+import { resourcesRouter } from "./modules/resources/resources.routes.js";
 import { adminRouter } from "./modules/admin/admin.routes.js";
 
 export function createApp() {
@@ -49,8 +50,8 @@ export function createApp() {
     catch { res.status(503).json({ ok: false }); }
   });
 
-  // Webhooks need the raw body: mount before the JSON parser
-  app.use("/api/v1", paymentsRouter);
+  // Billing first: its webhook needs the raw body, so it's mounted before the global JSON parser
+  app.use("/api/v1", optionalAuth, billingRouter);
 
   app.use(express.json({ limit: "256kb" }));
   app.use("/api/v1", optionalAuth, globalLimiter);
@@ -63,6 +64,7 @@ export function createApp() {
   app.use("/api/v1/cms", cmsRouter);
   app.use("/api/v1/privacy", privacyRouter);
   app.use("/api/v1/admin", adminRouter);
+  app.use("/api/v1", resourcesRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

@@ -4,12 +4,13 @@ import { env } from "../../config/env.js";
 import { prisma } from "../../lib/prisma.js";
 import { ah, ok } from "../../lib/http.js";
 import { redactPII, sha256 } from "../../lib/crypto.js";
-import { badRequest, forbidden } from "../../lib/errors.js";
+import { AppError, badRequest, forbidden } from "../../lib/errors.js";
 import { logger } from "../../lib/logger.js";
 import { authenticate } from "../../middleware/auth.js";
 import { aiLimiter } from "../../middleware/rateLimit.js";
 import { validate } from "../../middleware/validate.js";
 import { queues } from "../../workers/queues.js";
+import { currentPlan } from "../billing/entitlements.js";
 import { complete, MODELS, reserveQuota, stream, usageToday, type ModelAlias } from "./gateway.js";
 import { screenInput } from "./moderation.js";
 import { LANGUAGES, PLAYGROUND_SYSTEM, TEMPLATES, TUTOR_MODES, tutorSystem, wrapLearner, type Lang, type TutorMode } from "./prompts.js";
@@ -20,7 +21,8 @@ aiRouter.use(authenticate, aiLimiter);
 async function learnerContext(userId: string) {
   const enr = await prisma.enrollment.findFirst({ where: { userId, status: "ACTIVE" }, include: { cohort: true }, orderBy: { createdAt: "desc" } });
   const profile = await prisma.profile.findUnique({ where: { userId } });
-  return { plan: enr?.plan ?? "free", cohortId: enr?.cohortId ?? undefined, wizardId: enr?.cohort?.wizardId ?? undefined, firstName: profile?.firstName ?? "there" };
+  const { plan } = await currentPlan(userId);
+  return { plan, cohortId: enr?.cohortId ?? undefined, wizardId: enr?.cohort?.wizardId ?? undefined, firstName: profile?.firstName ?? "there" };
 }
 
 const chatBody = z.object({
@@ -94,6 +96,7 @@ aiRouter.post("/compare", validate({ body: z.object({ prompt: z.string().trim().
   if (screen.action === "reject") throw badRequest(screen.message);
   if (screen.action === "crisis") return ok(res, { results: [], crisis: true, reply: screen.reply });
   const ctx = await learnerContext(u.id);
+  if (ctx.plan === "free" && models.some(m => m !== "claude")) throw new AppError(402, "UPGRADE_REQUIRED", "Comparing GPT and Gemini side by side is part of Pro. Start a 7-day free trial to unlock it.");
   const quota = await reserveQuota(u.id, ctx.plan, models.length);
   const results = await Promise.all([...new Set(models)].map(async (m) => {
     try {

@@ -2,11 +2,15 @@
 
 The website, learner app, CMS and backend for **AI Academy by AK**, a 16-week, cohort-based program that teaches people to do excellent work alongside AI.
 
-**Live site:** https://agentzeta.github.io/AI-Acedemy/
+**Live site:** https://agentzeta.github.io/AI-Academy-v2/ (v1: https://agentzeta.github.io/AI-Acedemy/)
 
 | Path | What it is |
 |---|---|
-| `index.html`, `curriculum.html`, `enterprise.html`, `privacy.html`, `terms.html`, `404.html` | Public website. Static HTML/CSS/JS with no build step, ready for GitHub Pages or any CDN. |
+| `index.html` | Landing page: live tutor demo, readiness quiz, outcomes, pricing, calls to action |
+| `learners.html`, `companies.html`, `small-business.html`, `pricing.html` | Inner pages for each audience, plus tiered pricing in USD or INR |
+| `resources.html`, `reader.html` | Learning materials library and in-site reader |
+| `signup.html`, `login.html` | 7-day trial and checkout flow, log in |
+| `curriculum.html`, `privacy.html`, `terms.html`, `404.html` | Curriculum explorer and legal pages |
 | `app.html` | Learner app (learner, facilitator and hiring-partner views). It runs in demo mode until a backend is configured. |
 | `admin/` | CMS with an editorial workflow (draft → review → approve → publish/schedule), revisions, SEO checks and an audit log. |
 | `assets/` | CSS, JS, curriculum data (`assets/data/curriculum.json`, all 50 modules) and brand assets (logo, mark, favicon, OG image). |
@@ -14,6 +18,8 @@ The website, learner app, CMS and backend for **AI Academy by AK**, a 16-week, c
 | `docs/PRD.md` | Product requirements, including enterprise, security, privacy (DPDP), accessibility and performance criteria. |
 | `docs/CMS.md` | CMS roles, workflow and content rules. |
 | `docs/DEPLOYMENT.md` | How to deploy the site and the backend. |
+| `docs/PAYMENTS.md` | USD and INR pricing, Razorpay setup, GST. |
+| `docs/SMALL-BUSINESS-OFFER.md` | Evaluation of the ₹25k consultation and ₹1L package. |
 
 ## Run the website locally
 
@@ -40,5 +46,5 @@ See `backend/README.md` for details.
 ## Brand
 
 - **Mark:** an "A" whose right leg is the stem of a "K", with a marigold spark at the apex: AI Academy, by AK.
-- **Colours:** peacock `#0E4A52`, marigold `#E39B2D`, ink `#0F1E24`, paper `#F4F6F1`, sage `#9BB3AD`.
+- **Colours (pastel):** lavender `#EEEBFC`, periwinkle `#8E9BF0` (logo `#7A87EC`), apricot `#F6B496`, sky `#E2F0FB`, action `#5563D8`, ink `#23253F`.
 - **Type:** Bricolage Grotesque for interface and headings, Literata for reading text.
