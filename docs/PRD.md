@@ -56,6 +56,8 @@ The February documents describe a capable platform. This version keeps their cor
 | R-2 | In-site reader: YouTube embeds, notes, completion and tutor; providers that block embedding open in a new tab | P0 |
 | R-3 | Pro technical library: titles visible to everyone, study paths and notes for Pro only | P1 |
 | R-4 | Monthly link and price check of every resource; "last checked" date shown on the page | P1 |
+| L-14 | Builders page: Ask any model (OpenRouter with model fallbacks; visitor key or Academy key pool), hackathons, workshops, guides, training materials, free university courses, X/Medium/LinkedIn, free AI apps | P0 |
+| L-15 | API key pool: multiple keys per provider, round-robin, automatic rest on 429/402/401, health probes every 10 minutes, admin health view | P0 |
 | S-1 | Small-business funnel: free check, paid consultation credited within 30 days, fixed-menu package, optional care plan | P1 |
 
 **Claims policy.** "3x" is presented as a target that is measured, not a guarantee. The CMS outcome-claim rule (C-10) applies to any page that states results.

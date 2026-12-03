@@ -1,0 +1,860 @@
+[
+ {
+  "id": "b001",
+  "cat": "hackathons",
+  "title": "Devpost hackathons",
+  "src": "Devpost",
+  "url": "https://devpost.com/hackathons",
+  "note": "The largest directory of online and in-person hackathons, many with AI tracks and prizes.",
+  "tags": [
+   "online",
+   "global"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b002",
+  "cat": "hackathons",
+  "title": "Devfolio hackathons",
+  "src": "Devfolio",
+  "url": "https://devfolio.co/hackathons",
+  "note": "India's main hackathon platform, used by many college and startup events.",
+  "tags": [
+   "india"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b003",
+  "cat": "hackathons",
+  "title": "Unstop hackathons",
+  "src": "Unstop",
+  "url": "https://unstop.com/hackathons",
+  "note": "Hackathons and challenges from Indian companies and colleges.",
+  "tags": [
+   "india"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b004",
+  "cat": "hackathons",
+  "title": "lablab.ai AI hackathons",
+  "src": "lablab.ai",
+  "url": "https://lablab.ai/event",
+  "note": "Short online hackathons built around new AI models and tools.",
+  "tags": [
+   "online",
+   "ai"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b005",
+  "cat": "hackathons",
+  "title": "Major League Hacking",
+  "src": "MLH",
+  "url": "https://mlh.io/",
+  "note": "Student hackathons worldwide, with a season calendar.",
+  "tags": [
+   "students"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b006",
+  "cat": "hackathons",
+  "title": "Kaggle competitions",
+  "src": "Kaggle",
+  "url": "https://www.kaggle.com/competitions",
+  "note": "Data and ML competitions, from beginner playgrounds to prize challenges.",
+  "tags": [
+   "ml",
+   "data"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b007",
+  "cat": "hackathons",
+  "title": "HackerEarth hackathons",
+  "src": "HackerEarth",
+  "url": "https://www.hackerearth.com/challenges/hackathon/",
+  "note": "Corporate-sponsored hackathons and hiring challenges.",
+  "tags": [
+   "india",
+   "hiring"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b008",
+  "cat": "workshops",
+  "title": "AI Academy Build Lab",
+  "src": "AI Academy by AK",
+  "url": "signup.html#plan=pro",
+  "note": "Our live Saturday sessions: pick a brief, build for 3 hours with a facilitator, demo at the end. Included with Pro.",
+  "tags": [
+   "live",
+   "ours"
+  ],
+  "featured": true,
+  "kind": null
+ },
+ {
+  "id": "b009",
+  "cat": "workshops",
+  "title": "DeepLearning.AI events",
+  "src": "DeepLearning.AI",
+  "url": "https://www.deeplearning.ai/events/",
+  "note": "Free live workshops and AMAs with practitioners.",
+  "tags": [
+   "live",
+   "free"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b010",
+  "cat": "workshops",
+  "title": "Google Developer Groups",
+  "src": "Google",
+  "url": "https://gdg.community.dev/",
+  "note": "Local developer meetups and workshops, including many Indian cities.",
+  "tags": [
+   "local",
+   "free"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b011",
+  "cat": "workshops",
+  "title": "AI Engineer conference talks",
+  "src": "AI Engineer",
+  "url": "https://www.ai.engineer/",
+  "note": "Talks and workshops from the AI engineering community; recordings are published online.",
+  "tags": [
+   "talks"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b012",
+  "cat": "workshops",
+  "title": "LLM Bootcamp",
+  "src": "Full Stack Deep Learning",
+  "url": "https://fullstackdeeplearning.com/llm-bootcamp/",
+  "note": "Recorded workshop series on building LLM-powered products.",
+  "tags": [
+   "recorded",
+   "free"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b013",
+  "cat": "guides",
+  "title": "Building effective agents",
+  "src": "Anthropic",
+  "url": "https://www.anthropic.com/engineering/building-effective-agents",
+  "note": "Patterns that work for agents and when simpler workflows are better.",
+  "tags": [
+   "agents"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b014",
+  "cat": "guides",
+  "title": "Claude Code overview",
+  "src": "Anthropic",
+  "url": "https://docs.claude.com/en/docs/claude-code/overview",
+  "note": "Get started with an AI coding agent in your terminal.",
+  "tags": [
+   "coding"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b015",
+  "cat": "guides",
+  "title": "Model Context Protocol",
+  "src": "MCP",
+  "url": "https://modelcontextprotocol.io/",
+  "note": "Connect models to your own tools and data with an open standard.",
+  "tags": [
+   "agents",
+   "integration"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b016",
+  "cat": "guides",
+  "title": "OpenRouter quickstart",
+  "src": "OpenRouter",
+  "url": "https://openrouter.ai/docs/quickstart",
+  "note": "One API for hundreds of models, with fallback routing.",
+  "tags": [
+   "api"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b017",
+  "cat": "guides",
+  "title": "OpenAI Agents SDK",
+  "src": "OpenAI",
+  "url": "https://openai.github.io/openai-agents-python/",
+  "note": "Build agents with tools, handoffs and guardrails in Python.",
+  "tags": [
+   "agents",
+   "python"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b018",
+  "cat": "guides",
+  "title": "smolagents",
+  "src": "Hugging Face",
+  "url": "https://huggingface.co/docs/smolagents",
+  "note": "A small library for agents that write and run code.",
+  "tags": [
+   "agents",
+   "open source"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b019",
+  "cat": "guides",
+  "title": "AI SDK",
+  "src": "Vercel",
+  "url": "https://ai-sdk.dev/",
+  "note": "Build AI web apps in TypeScript with streaming and tools.",
+  "tags": [
+   "web",
+   "typescript"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b020",
+  "cat": "training",
+  "title": "Anthropic courses",
+  "src": "Anthropic (GitHub)",
+  "url": "https://github.com/anthropics/courses",
+  "note": "Notebook courses on the API, prompting, evaluations and tool use.",
+  "tags": [
+   "notebooks"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b021",
+  "cat": "training",
+  "title": "Anthropic cookbook",
+  "src": "Anthropic (GitHub)",
+  "url": "https://github.com/anthropics/anthropic-cookbook",
+  "note": "Copy-and-adapt recipes for common Claude patterns.",
+  "tags": [
+   "recipes"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b022",
+  "cat": "training",
+  "title": "Gemini cookbook",
+  "src": "Google (GitHub)",
+  "url": "https://github.com/google-gemini/cookbook",
+  "note": "Examples and guides for building with Gemini.",
+  "tags": [
+   "recipes"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b023",
+  "cat": "training",
+  "title": "OpenAI Cookbook",
+  "src": "OpenAI",
+  "url": "https://cookbook.openai.com/",
+  "note": "Worked examples for the OpenAI API.",
+  "tags": [
+   "recipes"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b024",
+  "cat": "training",
+  "title": "Hugging Face open-source AI cookbook",
+  "src": "Hugging Face",
+  "url": "https://huggingface.co/learn/cookbook",
+  "note": "Notebooks for RAG, agents and fine-tuning with open models.",
+  "tags": [
+   "open source"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b025",
+  "cat": "training",
+  "title": "Generative AI for Beginners",
+  "src": "Microsoft (GitHub)",
+  "url": "https://github.com/microsoft/generative-ai-for-beginners",
+  "note": "21 lessons with code for building generative AI apps.",
+  "tags": [
+   "beginner"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b026",
+  "cat": "university",
+  "title": "CS336: Language Modeling from Scratch",
+  "src": "Stanford",
+  "url": "https://cs336.stanford.edu/",
+  "note": "Build and train a language model end to end.",
+  "tags": [
+   "advanced"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b027",
+  "cat": "university",
+  "title": "CS224N: NLP with Deep Learning",
+  "src": "Stanford",
+  "url": "https://web.stanford.edu/class/cs224n/",
+  "note": "The standard NLP course, through transformers and LLMs.",
+  "tags": [
+   "advanced"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b028",
+  "cat": "university",
+  "title": "CS25: Transformers United",
+  "src": "Stanford",
+  "url": "https://web.stanford.edu/class/cs25/",
+  "note": "Seminar talks from researchers working on transformers.",
+  "tags": [
+   "talks"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b029",
+  "cat": "university",
+  "title": "CS229: Machine Learning",
+  "src": "Stanford",
+  "url": "https://cs229.stanford.edu/",
+  "note": "Foundations of machine learning, with lecture notes.",
+  "tags": [
+   "foundations"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b030",
+  "cat": "university",
+  "title": "Introduction to Deep Learning (6.S191)",
+  "src": "MIT",
+  "url": "https://introtodeeplearning.com/",
+  "note": "Yearly-updated lectures and Colab labs.",
+  "tags": [
+   "foundations"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b031",
+  "cat": "university",
+  "title": "CS50's Introduction to AI with Python",
+  "src": "Harvard",
+  "url": "https://cs50.harvard.edu/ai/",
+  "note": "Search, learning and neural networks, with projects.",
+  "tags": [
+   "beginner"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b032",
+  "cat": "university",
+  "title": "Large Language Model Agents MOOC",
+  "src": "UC Berkeley",
+  "url": "https://llmagents-learning.org/",
+  "note": "Lectures on agents from researchers across labs.",
+  "tags": [
+   "agents"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b033",
+  "cat": "university",
+  "title": "NPTEL AI and ML courses",
+  "src": "IITs and IISc (NPTEL)",
+  "url": "https://nptel.ac.in/",
+  "note": "Free courses from India's top institutes, with optional paid certification exams.",
+  "tags": [
+   "india"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b034",
+  "cat": "x",
+  "title": "Featured post by @ardchain",
+  "src": "X",
+  "url": "https://x.com/ardchain/status/2081775980650139929",
+  "note": "Featured by the AI Academy team. Opens on X.",
+  "tags": [
+   "featured"
+  ],
+  "featured": true,
+  "kind": null
+ },
+ {
+  "id": "b035",
+  "cat": "x",
+  "title": "Andrej Karpathy",
+  "src": "X",
+  "url": "https://x.com/karpathy",
+  "note": "Explanations of how LLMs work and how he uses them.",
+  "tags": [
+   "account"
+  ],
+  "featured": false,
+  "kind": "account"
+ },
+ {
+  "id": "b036",
+  "cat": "x",
+  "title": "Simon Willison",
+  "src": "X",
+  "url": "https://x.com/simonw",
+  "note": "Daily hands-on notes on new models and tools.",
+  "tags": [
+   "account"
+  ],
+  "featured": false,
+  "kind": "account"
+ },
+ {
+  "id": "b037",
+  "cat": "x",
+  "title": "Anthropic",
+  "src": "X",
+  "url": "https://x.com/AnthropicAI",
+  "note": "Model releases and research from Anthropic.",
+  "tags": [
+   "account"
+  ],
+  "featured": false,
+  "kind": "account"
+ },
+ {
+  "id": "b038",
+  "cat": "x",
+  "title": "OpenRouter",
+  "src": "X",
+  "url": "https://x.com/OpenRouterAI",
+  "note": "New models, pricing and routing features.",
+  "tags": [
+   "account"
+  ],
+  "featured": false,
+  "kind": "account"
+ },
+ {
+  "id": "b039",
+  "cat": "x",
+  "title": "Hugging Face",
+  "src": "X",
+  "url": "https://x.com/huggingface",
+  "note": "Open models, datasets and community releases.",
+  "tags": [
+   "account"
+  ],
+  "featured": false,
+  "kind": "account"
+ },
+ {
+  "id": "b040",
+  "cat": "medium",
+  "title": "Artificial intelligence on Medium",
+  "src": "Medium",
+  "url": "https://medium.com/tag/artificial-intelligence",
+  "note": "The latest AI articles from Medium writers.",
+  "tags": [
+   "feed"
+  ],
+  "featured": false,
+  "kind": "feed"
+ },
+ {
+  "id": "b041",
+  "cat": "medium",
+  "title": "LLM articles on Medium",
+  "src": "Medium",
+  "url": "https://medium.com/tag/llm",
+  "note": "Tutorials and opinions about large language models.",
+  "tags": [
+   "feed"
+  ],
+  "featured": false,
+  "kind": "feed"
+ },
+ {
+  "id": "b042",
+  "cat": "medium",
+  "title": "AI agents on Medium",
+  "src": "Medium",
+  "url": "https://medium.com/tag/ai-agents",
+  "note": "Build logs and walkthroughs on agents.",
+  "tags": [
+   "feed"
+  ],
+  "featured": false,
+  "kind": "feed"
+ },
+ {
+  "id": "b043",
+  "cat": "medium",
+  "title": "Prompt engineering on Medium",
+  "src": "Medium",
+  "url": "https://medium.com/tag/prompt-engineering",
+  "note": "Prompting techniques and templates.",
+  "tags": [
+   "feed"
+  ],
+  "featured": false,
+  "kind": "feed"
+ },
+ {
+  "id": "b044",
+  "cat": "linkedin",
+  "title": "#GenerativeAI on LinkedIn",
+  "src": "LinkedIn",
+  "url": "https://www.linkedin.com/feed/hashtag/generativeai/",
+  "note": "Posts and articles from practitioners using generative AI at work.",
+  "tags": [
+   "feed"
+  ],
+  "featured": false,
+  "kind": "feed"
+ },
+ {
+  "id": "b045",
+  "cat": "linkedin",
+  "title": "#AIAgents on LinkedIn",
+  "src": "LinkedIn",
+  "url": "https://www.linkedin.com/feed/hashtag/aiagents/",
+  "note": "How companies are deploying agents.",
+  "tags": [
+   "feed"
+  ],
+  "featured": false,
+  "kind": "feed"
+ },
+ {
+  "id": "b046",
+  "cat": "linkedin",
+  "title": "Andrew Ng",
+  "src": "LinkedIn",
+  "url": "https://www.linkedin.com/in/andrewyng/",
+  "note": "Articles on AI careers, education and industry.",
+  "tags": [
+   "account"
+  ],
+  "featured": false,
+  "kind": "account"
+ },
+ {
+  "id": "b047",
+  "cat": "linkedin",
+  "title": "DeepLearning.AI",
+  "src": "LinkedIn",
+  "url": "https://www.linkedin.com/company/deeplearningai/",
+  "note": "Course launches and The Batch highlights.",
+  "tags": [
+   "account"
+  ],
+  "featured": false,
+  "kind": "account"
+ },
+ {
+  "id": "b048",
+  "cat": "apps",
+  "title": "Claude",
+  "src": "Anthropic",
+  "url": "https://claude.ai/",
+  "note": "Writing, analysis, coding and long documents. Free plan available.",
+  "tags": [
+   "chat"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b049",
+  "cat": "apps",
+  "title": "ChatGPT",
+  "src": "OpenAI",
+  "url": "https://chatgpt.com/",
+  "note": "General assistant with images, voice and data analysis. Free plan available.",
+  "tags": [
+   "chat"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b050",
+  "cat": "apps",
+  "title": "Gemini",
+  "src": "Google",
+  "url": "https://gemini.google.com/",
+  "note": "Assistant that works with your Google apps. Free plan available.",
+  "tags": [
+   "chat"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b051",
+  "cat": "apps",
+  "title": "NotebookLM",
+  "src": "Google",
+  "url": "https://notebooklm.google.com/",
+  "note": "Upload sources and get summaries, Q&A and audio overviews.",
+  "tags": [
+   "research"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b052",
+  "cat": "apps",
+  "title": "Perplexity",
+  "src": "Perplexity",
+  "url": "https://www.perplexity.ai/",
+  "note": "Answers with cited web sources.",
+  "tags": [
+   "research"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b053",
+  "cat": "apps",
+  "title": "Google AI Studio",
+  "src": "Google",
+  "url": "https://aistudio.google.com/",
+  "note": "Try Gemini models and get an API key for free.",
+  "tags": [
+   "builder"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b054",
+  "cat": "apps",
+  "title": "OpenRouter Chat",
+  "src": "OpenRouter",
+  "url": "https://openrouter.ai/chat",
+  "note": "Compare many models side by side, including free ones.",
+  "tags": [
+   "builder",
+   "compare"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b055",
+  "cat": "apps",
+  "title": "LMArena",
+  "src": "LMArena",
+  "url": "https://lmarena.ai/",
+  "note": "Vote on anonymous model answers and see the leaderboard.",
+  "tags": [
+   "compare"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b056",
+  "cat": "apps",
+  "title": "Hugging Face Spaces",
+  "src": "Hugging Face",
+  "url": "https://huggingface.co/spaces",
+  "note": "Thousands of free AI demos you can run in the browser.",
+  "tags": [
+   "demos"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b057",
+  "cat": "apps",
+  "title": "Ollama",
+  "src": "Ollama",
+  "url": "https://ollama.com/",
+  "note": "Run open models on your own computer.",
+  "tags": [
+   "local"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b058",
+  "cat": "apps",
+  "title": "LM Studio",
+  "src": "LM Studio",
+  "url": "https://lmstudio.ai/",
+  "note": "A desktop app for downloading and chatting with local models.",
+  "tags": [
+   "local"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b059",
+  "cat": "apps",
+  "title": "Lovable",
+  "src": "Lovable",
+  "url": "https://lovable.dev/",
+  "note": "Describe an app and get a working web app. Free tier available.",
+  "tags": [
+   "build apps"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b060",
+  "cat": "apps",
+  "title": "Bolt",
+  "src": "StackBlitz",
+  "url": "https://bolt.new/",
+  "note": "Prompt, run and deploy full-stack apps in the browser.",
+  "tags": [
+   "build apps"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b061",
+  "cat": "apps",
+  "title": "Replit",
+  "src": "Replit",
+  "url": "https://replit.com/",
+  "note": "Build and host apps with an AI agent.",
+  "tags": [
+   "build apps"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b062",
+  "cat": "apps",
+  "title": "Cursor",
+  "src": "Anysphere",
+  "url": "https://cursor.com/",
+  "note": "AI code editor with a free hobby plan.",
+  "tags": [
+   "coding"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b063",
+  "cat": "apps",
+  "title": "Gamma",
+  "src": "Gamma",
+  "url": "https://gamma.app/",
+  "note": "Turn notes into presentations and documents.",
+  "tags": [
+   "slides"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b064",
+  "cat": "apps",
+  "title": "ElevenLabs",
+  "src": "ElevenLabs",
+  "url": "https://elevenlabs.io/",
+  "note": "Realistic voice generation in many languages, including Hindi.",
+  "tags": [
+   "voice"
+  ],
+  "featured": false,
+  "kind": null
+ },
+ {
+  "id": "b065",
+  "cat": "apps",
+  "title": "Le Chat",
+  "src": "Mistral AI",
+  "url": "https://chat.mistral.ai/",
+  "note": "Fast assistant from Mistral. Free plan available.",
+  "tags": [
+   "chat"
+  ],
+  "featured": false,
+  "kind": null
+ }
+]

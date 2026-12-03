@@ -2,12 +2,13 @@
 
 The website, learner app, CMS and backend for **AI Academy by AK**, a 16-week, cohort-based program that teaches people to do excellent work alongside AI.
 
-**Live site:** https://agentzeta.github.io/AI-Academy-v2/ (v1: https://agentzeta.github.io/AI-Acedemy/)
+**Live site:** https://agentzeta.github.io/Ai-Academy-V2/ (v1: https://agentzeta.github.io/AI-Academy/)
 
 | Path | What it is |
 |---|---|
 | `index.html` | Landing page: live tutor demo, readiness quiz, outcomes, pricing, calls to action |
 | `learners.html`, `companies.html`, `small-business.html`, `pricing.html` | Inner pages for each audience, plus tiered pricing in USD or INR |
+| `builders.html` | Learn by building: Ask any model (OpenRouter), hackathons, workshops, guides, courses, articles, free AI apps |
 | `resources.html`, `reader.html` | Learning materials library and in-site reader |
 | `signup.html`, `login.html` | 7-day trial and checkout flow, log in |
 | `curriculum.html`, `privacy.html`, `terms.html`, `404.html` | Curriculum explorer and legal pages |
@@ -18,6 +19,7 @@ The website, learner app, CMS and backend for **AI Academy by AK**, a 16-week, c
 | `docs/PRD.md` | Product requirements, including enterprise, security, privacy (DPDP), accessibility and performance criteria. |
 | `docs/CMS.md` | CMS roles, workflow and content rules. |
 | `docs/DEPLOYMENT.md` | How to deploy the site and the backend. |
+| `docs/AI-KEYS.md` | Key rotation, fallbacks and the Ask box. |
 | `docs/PAYMENTS.md` | USD and INR pricing, Razorpay setup, GST. |
 | `docs/SMALL-BUSINESS-OFFER.md` | Evaluation of the ₹25k consultation and ₹1L package. |
 

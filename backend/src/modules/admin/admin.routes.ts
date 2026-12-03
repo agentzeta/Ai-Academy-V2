@@ -5,6 +5,7 @@ import { ah, ok, pageParams } from "../../lib/http.js";
 import { audit } from "../../lib/audit.js";
 import { authenticate, requireRole } from "../../middleware/auth.js";
 import { uuidParam, validate } from "../../middleware/validate.js";
+import { status as keyStatus } from "../ai/keypool.js";
 
 export const adminRouter = Router();
 adminRouter.use(authenticate, requireRole("ADMIN"));
@@ -40,3 +41,6 @@ adminRouter.get("/leads", ah(async (req, res) => {
   const { skip, take, page, limit } = pageParams(req.query);
   ok(res, await prisma.lead.findMany({ skip, take, orderBy: { createdAt: "desc" } }), { page, limit });
 }));
+
+/** Health of every API key (hashed IDs only). */
+adminRouter.get("/ai/keys", ah(async (_req, res) => ok(res, await keyStatus())));

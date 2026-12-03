@@ -16,6 +16,7 @@ import { authRouter } from "./modules/auth/auth.routes.js";
 import { learningRouter } from "./modules/learning/learning.routes.js";
 import { assessmentRouter } from "./modules/assessment/assessment.routes.js";
 import { aiRouter } from "./modules/ai/ai.routes.js";
+import { askRouter } from "./modules/ai/ask.routes.js";
 import { careersRouter } from "./modules/careers/careers.routes.js";
 import { cmsRouter } from "./modules/cms/cms.routes.js";
 import { leadsRouter } from "./modules/leads/leads.routes.js";
@@ -60,6 +61,7 @@ export function createApp() {
   app.use("/api/v1", learningRouter);
   app.use("/api/v1", assessmentRouter);
   app.use("/api/v1/ai", aiRouter);
+  app.use("/api/v1", askRouter);
   app.use("/api/v1/careers", careersRouter);
   app.use("/api/v1/cms", cmsRouter);
   app.use("/api/v1/privacy", privacyRouter);

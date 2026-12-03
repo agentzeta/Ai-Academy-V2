@@ -2,7 +2,14 @@ import Anthropic from "@anthropic-ai/sdk";
 import { env } from "../../../config/env.js";
 import type { Provider } from "./types.js";
 
-const client = env.ANTHROPIC_API_KEY ? new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2, timeout: 60_000 }) : null;
+import { keysFor } from "../keypool.js";
+/* One client per key; the gateway's fallback chain moves to the next provider if this one fails.
+   Key rotation across ANTHROPIC_API_KEYS is round-robin per call. */
+const clients = keysFor("anthropic").map(k => new Anthropic({ apiKey: k, maxRetries: 1, timeout: 60_000 }));
+let rr = 0;
+const pick = () => clients[rr++ % clients.length]!;
+const client = clients.length ? { messages: { create: (...a: Parameters<Anthropic["messages"]["create"]>) => pick().messages.create(...a), stream: (...a: Parameters<Anthropic["messages"]["stream"]>) => pick().messages.stream(...a) } } as unknown as Anthropic : null;
+void env;
 
 export const anthropic: Provider = {
   name: "anthropic",

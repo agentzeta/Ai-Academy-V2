@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn by building: hackathons, workshops, guides and free AI tools | AI Academy by AK</title>
+  <meta name="description" content="Ask any AI model a question, then find hackathons, workshops, guides, free university courses, articles and free AI apps to build with.">
+  <meta name="aia-root" content=".">
+  <meta name="theme-color" content="#EEEBFC">
+  
+  <link rel="canonical" href="https://agentzeta.github.io/Ai-Academy-V2/builders.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Learn by building: hackathons, workshops, guides and free AI tools | AI Academy by AK">
+  <meta property="og:description" content="Ask any AI model a question, then find hackathons, workshops, guides, free university courses, articles and free AI apps to build with.">
+  <meta property="og:image" content="https://agentzeta.github.io/Ai-Academy-V2/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  
+</head>
+<body class="has-sticky">
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">Pilot cohort starts February 2027 with 30 seats. <a href="signup.html#plan=cohort">Reserve your seat</a></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="AI Academy by AK, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#7A87EC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 54 L29 13 L29 54"/><path d="M18.5 38 H29"/><path d="M29 36 L49 13"/><path d="M37.5 27 L53 54"/></g><circle cx="29" cy="12" r="5" fill="#F4A882"/></svg>
+      <span><span class="brand-name">AI Academy</span> <span class="brand-by">by AK</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="learners.html">Learners</a>
+      <a href="companies.html">Companies</a>
+      <a href="small-business.html">Small business</a>
+      <a href="builders.html" aria-current="page">Learn by building</a>
+      <a href="resources.html">Learning materials</a>
+      <a href="pricing.html">Pricing</a>
+      <span class="nav-cta"><a class="btn btn-quiet btn-sm" href="login.html">Log in</a><a class="btn btn-primary btn-sm" href="signup.html">Start free trial</a></span>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <a class="kicker" href="#ask"><b>Try it</b> Ask Claude, GPT or Gemini right here</a>
+        <h1>Learn by building. Ship something this weekend.</h1>
+        <p class="lede">The fastest way to learn AI is to make something with it. Ask any model for help, join a hackathon, follow a guide, and turn what you build into portfolio pieces employers notice.</p>
+        <div class="actions"><a class="btn btn-primary btn-lg" href="#ask">Ask a model now</a><a class="btn btn-quiet btn-lg" href="#browse">Find a hackathon</a></div>
+        <div class="reassure"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>Free to use</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>Hand-picked resources, checked monthly</span></div>
+      </div>
+
+      <div class="try-wrap"><section class="try ask" id="ask" aria-labelledby="ask-title">
+        <div class="try-head"><b id="ask-title">Ask any model</b>
+          <label class="visually-hidden" for="ask-model">Model</label>
+          <select id="ask-model" class="ask-select">
+            <option value="auto">Auto, best available</option>
+            <option value="claude">Claude</option>
+            <option value="gpt">GPT</option>
+            <option value="gemini">Gemini</option>
+          </select>
+        </div>
+        <div class="try-body" id="ask-log" aria-live="polite">
+          <p class="msg ai">What do you want to build? Ask for an idea, a plan, code or an explanation. If one model is busy, I'll automatically try the next one.</p>
+          <div class="try-chips">
+            <button type="button">Give me a weekend project idea that uses an LLM API</button>
+            <button type="button">Explain RAG in plain English with one example</button>
+            <button type="button">Write a Python script that summarises a CSV file</button>
+          </div>
+        </div>
+        <form class="try-form" id="ask-form"><label class="visually-hidden" for="ask-in">Your question</label><input id="ask-in" placeholder="Ask anything about building with AI…" autocomplete="off" maxlength="4000"><button class="btn btn-primary btn-sm" type="submit">Ask</button></form>
+        <details class="byok">
+          <summary>Use your own OpenRouter key <span class="chip" id="key-state">Not set</span></summary>
+          <div class="byok-body">
+            <p class="muted">Get a key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>. It stays in this browser, and requests go straight from your browser to OpenRouter, never through our servers. Signed-in Pro members use the Academy's keys instead.</p>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap"><label class="visually-hidden" for="key-in">OpenRouter API key</label><input id="key-in" type="password" placeholder="sk-or-…" autocomplete="off" spellcheck="false"><button class="btn btn-quiet btn-sm" type="button" id="key-save">Save key</button><button class="btn btn-quiet btn-sm" type="button" id="key-clear">Remove</button></div>
+            <label class="consent" style="margin-top:.5rem"><input type="checkbox" id="key-remember"><span>Remember on this device (otherwise it's forgotten when you close the tab)</span></label>
+          </div>
+        </details>
+      </section></div>
+    </div>
+  </section>
+
+  <section class="band band-lav" aria-labelledby="feat-title">
+    <div class="wrap split">
+      <div>
+        <h2 class="section-title" id="feat-title">Featured this week</h2>
+        <p class="prose section-intro">Posts and sessions the team thinks are worth your time.</p>
+      </div>
+      <div class="grid-feat" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="band" id="browse" aria-labelledby="browse-title">
+    <div class="wrap">
+      <div class="section-head"><h2 class="section-title" id="browse-title">Everything you need to build</h2>
+        <label class="search"><span class="visually-hidden">Search builder resources</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="b-q" placeholder="Search, e.g. India, agents" autocomplete="off"></label></div>
+      <div class="tabs mt-2" role="group" aria-label="Category" id="b-tabs">
+        <button class="tab" type="button" data-cat="hackathons" aria-pressed="true">Hackathons</button>
+        <button class="tab" type="button" data-cat="workshops" aria-pressed="false">Workshops</button>
+        <button class="tab" type="button" data-cat="guides" aria-pressed="false">Guides</button>
+        <button class="tab" type="button" data-cat="training" aria-pressed="false">Training materials</button>
+        <button class="tab" type="button" data-cat="university" aria-pressed="false">Free university courses</button>
+        <button class="tab" type="button" data-cat="x" aria-pressed="false">X</button>
+        <button class="tab" type="button" data-cat="medium" aria-pressed="false">Medium</button>
+        <button class="tab" type="button" data-cat="linkedin" aria-pressed="false">LinkedIn</button>
+        <button class="tab" type="button" data-cat="apps" aria-pressed="false">Free AI apps to try</button>
+      </div>
+      <p class="muted mt-1" id="b-count" aria-live="polite"></p>
+      <div class="res-grid mt-1" id="b-grid"></div>
+      <p class="muted mt-2">Links open the original site. Free plans and events change often; last checked December 2026. Want to suggest a resource? Email <a href="mailto:hello@aiacademy.in">hello@aiacademy.in</a>.</p>
+    </div>
+  </section>
+
+  <section class="band band-white" aria-labelledby="ship-title">
+    <div class="wrap">
+      <h2 class="section-title" id="ship-title">From idea to portfolio in four steps</h2>
+      <ol class="steps">
+        <li><h3>Pick a brief</h3><p>Choose a hackathon, a partner brief or one of our weekend project ideas.</p></li>
+        <li><h3>Build with AI</h3><p>Use the tutor, the playground and the guides above to go from idea to working version.</p></li>
+        <li><h3>Demo it</h3><p>Show it at a Saturday Build Lab and get feedback from a facilitator and other builders.</p></li>
+        <li><h3>Get it verified</h3><p>Add it to your portfolio with a credential employers can check in one click.</p></li>
+      </ol>
+      <div class="unlock"><a class="btn btn-primary" href="signup.html#plan=pro">Join the Build Lab with a free trial</a><a class="btn btn-quiet" href="resources.html">More free courses</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="./"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><g fill="none" stroke="#7A87EC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 54 L29 13 L29 54"/><path d="M18.5 38 H29"/><path d="M29 36 L49 13"/><path d="M37.5 27 L53 54"/></g><circle cx="29" cy="12" r="5" fill="#F4A882"/></svg><span><span class="brand-name">AI Academy</span> <span class="brand-by">by AK</span></span></a>
+        <p class="mt-1" style="max-width:30ch">Take control of your career while hiring changes. Bengaluru and online.</p>
+      </div>
+      <div><h4>Learn</h4><ul><li><a href="learners.html">For learners</a></li><li><a href="curriculum.html">Curriculum</a></li><li><a href="builders.html">Learn by building</a></li><li><a href="resources.html">Learning materials</a></li><li><a href="app.html">Learner app</a></li></ul></div>
+      <div><h4>Business</h4><ul><li><a href="companies.html">For companies</a></li><li><a href="small-business.html">Small business</a></li><li><a href="companies.html#teams">Team plans</a></li></ul></div>
+      <div><h4>Plans</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="signup.html">7-day free trial</a></li><li><a href="signup.html#plan=pro">Go Pro</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="mailto:hello@aiacademy.in">hello@aiacademy.in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span data-year>2026</span> AI Academy by AK</span><span>Made in Bengaluru</span></div>
+  </div>
+</footer>
+<div class="sticky-cta" id="sticky-cta"><a class="btn btn-quiet btn-sm" href="app.html#/tutor">Try now</a><a class="btn btn-primary btn-sm" href="signup.html">Start free trial</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/builders.js"></script>
+
+</body>
+</html>

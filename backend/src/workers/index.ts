@@ -7,6 +7,7 @@ import { prisma } from "../lib/prisma.js";
 import { complete } from "../modules/ai/gateway.js";
 import { graderSystem } from "../modules/ai/prompts.js";
 import { publishScheduled } from "../modules/cms/cms.service.js";
+import { healthCheck } from "../modules/ai/keypool.js";
 
 /* ───── AI grading draft: never final — a facilitator must approve ───── */
 async function grade(job: Job<{ submissionId: string }>) {
@@ -55,6 +56,10 @@ setInterval(async () => {
   const due = await prisma.cmsEntry.findMany({ where: { status: "SCHEDULED", publishAt: { lte: new Date() } }, select: { id: true } });
   for (const e of due) await publishScheduled(e.id).catch(err => logger.error({ err, entryId: e.id }, "sweep publish failed"));
 }, 60_000).unref();
+
+/* API key health: revive rested keys that work again, retire revoked ones (alerts go to logs/Sentry). */
+setInterval(() => { healthCheck().catch(err => logger.error({ err }, "key health check failed")); }, 10 * 60_000).unref();
+void healthCheck().catch(() => {});
 
 const shutdown = async () => { logger.info("worker shutting down"); await Promise.all(workers.map(w => w.close())); await prisma.$disconnect(); process.exit(0); };
 process.on("SIGTERM", shutdown); process.on("SIGINT", shutdown);

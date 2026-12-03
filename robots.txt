@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://agentzeta.github.io/AI-Academy-v2/sitemap.xml
+Sitemap: https://agentzeta.github.io/Ai-Academy-V2/sitemap.xml
