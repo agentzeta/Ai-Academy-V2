@@ -28,7 +28,7 @@ jobs:
       JWT_ACCESS_SECRET: ci-secret-that-is-at-least-32-characters-long
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: 20, cache: npm, cache-dependency-path: backend/package.json }
       - run: npm install
       - run: npx prisma generate
