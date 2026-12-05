@@ -66,11 +66,22 @@
     async audit() { return S.get(AUDIT, []); },
     async log(who, action) { const a = S.get(AUDIT, []); a.unshift({ at: nowISO(), who, action }); S.set(AUDIT, a.slice(0, 300)); }
   };
+  /* Live adapter: maps the API's shapes (uppercase statuses, authorId/createdAt) onto the UI's. */
+  const fromApi = (e) => ({
+    ...e,
+    status: String(e.status || "DRAFT").toLowerCase(),
+    updatedBy: e.updatedBy || "",
+    notes: (e.notes || []).map(n => ({ by: n.authorEmail || n.authorId, at: n.createdAt, text: n.text, action: n.action })),
+    revisions: (e.revisions || []).slice().reverse().map(r => ({ id: r.id, at: r.createdAt, by: r.authorId }))
+  });
   const liveStore = {
-    list: (type) => AIA.request(`/cms/entries?type=${encodeURIComponent(type)}`),
-    get: (id) => AIA.request(`/cms/entries/${id}`),
-    save: (e) => e._new ? AIA.request(`/cms/entries`, { method: "POST", body: e }) : AIA.request(`/cms/entries/${e.id}`, { method: "PATCH", body: { data: e.data, seo: e.seo, locale: e.locale } }),
+    list: async (type) => (await AIA.request(`/cms/entries?type=${encodeURIComponent(type)}`)).map(fromApi),
+    get: async (id) => fromApi(await AIA.request(`/cms/entries/${id}`)),
+    save: (e) => e._new
+      ? AIA.request(`/cms/entries`, { method: "POST", body: { type: e.type, locale: e.locale, data: e.data, seo: e.seo } })
+      : AIA.request(`/cms/entries/${e.id}`, { method: "PATCH", body: { data: e.data, seo: e.seo, locale: e.locale, version: e.version } }),
     transition: (id, action, body) => AIA.request(`/cms/entries/${id}/transitions/${action}`, { method: "POST", body }),
+    restore: (id, revId, version) => AIA.request(`/cms/entries/${id}/revisions/${revId}/restore`, { method: "POST", body: { version } }),
     audit: () => AIA.request(`/cms/audit`),
     log: async () => {}
   };
@@ -235,7 +246,7 @@
       const lastSubmit = [...(e.notes || [])].reverse().find(n => n.action === "submit");
       if (act === "approve" && user.role !== "admin" && lastSubmit?.by === user.email) { showErr(["Someone other than the author needs to approve this."]); return; }
       try {
-        if (AIA.live) await store.transition(e.id, act, { note, publishAt: date ? new Date(date).toISOString() : undefined });
+        if (AIA.live) await store.transition(e.id, act, { note: note || undefined, publishAt: date ? new Date(date).toISOString() : undefined });
         else {
           e.status = t.to; if (t.needsDate) e.publishAt = new Date(date).toISOString(); if (act === "unschedule") e.publishAt = null;
           if (act === "publish") { e.published = e.data; e.publishedAt = nowISO(); }
@@ -246,8 +257,13 @@
         toast(`${STATUS[t.to]}.`); edit(e.id);
       } catch (err) { showErr([err.message]); }
     }));
-    $$("[data-rev]").forEach(b => b.addEventListener("click", () => {
+    $$("[data-rev]").forEach(b => b.addEventListener("click", async () => {
       const r = e.revisions[Number(b.dataset.rev)];
+      if (AIA.live) {
+        try { await liveStore.restore(e.id, r.id, e.version); toast("Revision restored as a new draft."); edit(e.id); }
+        catch (err) { showErr([err.message]); }
+        return;
+      }
       T.fields.forEach(([k]) => { const i = $(`#f-${k}`); if (!i) return; if (i.type === "checkbox") i.checked = !!r.data[k]; else i.value = r.data[k] ?? ""; i.dispatchEvent(new Event("input")); });
       toast("Revision loaded. Save to keep it.");
     }));

@@ -44,7 +44,12 @@ billingRouter.post("/webhooks/razorpay", raw({ type: "application/json", limit: 
     if (ev.event === "payment.captured" && pay?.order_id) {
       const p = await tx.payment.findUnique({ where: { razorpayOrderId: pay.order_id } });
       if (!p || p.status === "paid") return;
-      if (p.amountMinor !== pay.amount || p.currency !== pay.currency) throw badRequest("Amount or currency mismatch.");
+      if (p.amountMinor !== pay.amount || p.currency !== pay.currency) {
+        // Never grant access on a mismatch. Record it for finance review and acknowledge, so the provider stops retrying.
+        await tx.payment.update({ where: { id: p.id }, data: { status: "mismatch", razorpayPaymentId: pay.id, raw: ev as unknown as Prisma.InputJsonValue } });
+        logger.error({ paymentId: p.id, expected: [p.amountMinor, p.currency], got: [pay.amount, pay.currency] }, "payment amount mismatch");
+        return;
+      }
       await tx.payment.update({ where: { id: p.id }, data: { status: "paid", razorpayPaymentId: pay.id, raw: ev as unknown as Prisma.InputJsonValue } });
       if (p.enrollmentId) await tx.enrollment.update({ where: { id: p.enrollmentId }, data: { status: "ACTIVE" } });
       if (p.userId && (p.item === "cohort" || p.item === "executive"))
@@ -70,7 +75,7 @@ billingRouter.post("/webhooks/razorpay", raw({ type: "application/json", limit: 
   ok(res, { received: true });
 }));
 
-billingRouter.use(json({ limit: "32kb" }));
+const body = json({ limit: "32kb" }); // scoped per route: a router-level parser would cap every /api/v1 request
 
 /* ───────────── Public catalogue ───────────── */
 billingRouter.get("/billing/plans", (_req, res) => { res.set("Cache-Control", "public, max-age=300"); ok(res, { plans: PLANS, services: SERVICES, trialDays: TRIAL_DAYS }); });
@@ -82,7 +87,7 @@ billingRouter.get("/billing/me", authenticate, ah(async (req, res) => {
 }));
 
 /** 7-day Pro trial, no card. One per person. */
-billingRouter.post("/billing/trial", authenticate, ah(async (req, res) => {
+billingRouter.post("/billing/trial", body, authenticate, ah(async (req, res) => {
   const user = await prisma.user.findUniqueOrThrow({ where: { id: req.user!.id } });
   if (user.hadTrial) throw conflict("You've already used your free trial. Choose Pro to keep going.");
   const trialEndsAt = new Date(Date.now() + TRIAL_DAYS * DAY);
@@ -104,7 +109,7 @@ const checkoutBody = z.object({
 });
 
 /** Starts checkout. Returns an order (one-time) or a subscription (Pro, instalments) for Razorpay Checkout. */
-billingRouter.post("/billing/checkout", authenticate, validate({ body: checkoutBody }), ah(async (req, res) => {
+billingRouter.post("/billing/checkout", body, authenticate, validate({ body: checkoutBody }), ah(async (req, res) => {
   const b = req.body as z.infer<typeof checkoutBody>; const userId = req.user!.id;
   const currency = currencyFor(b.country);
   const notes = { userId, plan: b.plan, currency };
@@ -125,7 +130,7 @@ billingRouter.post("/billing/checkout", authenticate, validate({ body: checkoutB
   ok(res, { orderId: order.id, amount: order.amount, currency, keyId: env.RAZORPAY_KEY_ID }, undefined, 201);
 }));
 
-billingRouter.post("/billing/cancel", authenticate, ah(async (req, res) => {
+billingRouter.post("/billing/cancel", body, authenticate, ah(async (req, res) => {
   const s = await prisma.subscription.findFirst({ where: { userId: req.user!.id, status: { in: ["ACTIVE", "TRIALING", "PAST_DUE"] } }, orderBy: { createdAt: "desc" } });
   if (!s) throw notFound("An active subscription");
   if (s.razorpaySubscriptionId) await rzp.cancelSubscription(s.razorpaySubscriptionId, true);
@@ -135,7 +140,7 @@ billingRouter.post("/billing/cancel", authenticate, ah(async (req, res) => {
 }));
 
 /** Small business: pay for the discovery consultation (credited toward the Starter package within 30 days). */
-billingRouter.post("/billing/services/:service", formLimiter, authenticate, validate({ params: z.object({ service: z.enum(["consultation", "starter", "extraBuild"]) }), body: z.object({ country: z.string().length(2).or(z.literal("OTHER")), gstin: checkoutBody.shape.gstin }) }), ah(async (req, res) => {
+billingRouter.post("/billing/services/:service", body, formLimiter, authenticate, validate({ params: z.object({ service: z.enum(["consultation", "starter", "extraBuild"]) }), body: z.object({ country: z.string().length(2).or(z.literal("OTHER")), gstin: checkoutBody.shape.gstin }) }), ah(async (req, res) => {
   const svc = SERVICES[req.params.service as keyof typeof SERVICES]; const currency = currencyFor(req.body.country);
   let amount = Math.round(svc[currency] * (currency === "INR" ? 1.18 : 1)); // GST added for INR services
   if (req.params.service === "starter") {

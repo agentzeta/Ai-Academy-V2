@@ -1,0 +1,89 @@
+@out: companies.html
+@path: companies.html
+@title: For companies: hire and train AI-fluent people | AI Academy by AK
+@desc: Hire from verified AI portfolios, send real briefs to cohorts, or make your whole team AI-fluent with team plans from $29 a seat.
+@current: companies.html
+---
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <a class="kicker" href="#roi"><b>Calculator</b> What is AI fluency worth to your team?</a>
+        <h1>Get more done with the people you have. Hire the ones you need.</h1>
+        <p class="lede">Teams that use AI well ship faster. We train your people on your own workflows, and connect you with graduates who already work that way.</p>
+        <div class="actions"><a class="btn btn-primary btn-lg" href="#contact">Book a 20-minute demo</a><a class="btn btn-quiet btn-lg" href="app.html#/talent">Browse talent</a></div>
+        <div class="reassure"><span>{{CHECK}}Pilot briefs are free</span><span>{{CHECK}}NDA and data agreement as standard</span></div>
+      </div>
+      <div class="calc" id="roi" style="grid-template-columns:1fr">
+        <div>
+          <h2 style="font-size:var(--t-xl);margin-bottom:1rem">Estimate your return</h2>
+          <label for="roi-people">People to train <output for="roi-people"></output><input type="range" id="roi-people" min="5" max="500" step="5" value="40"></label>
+          <label for="roi-hours">Hours each person saves per week <output for="roi-hours"></output><input type="range" id="roi-hours" min="1" max="12" step="1" value="4"></label>
+          <label for="roi-cost">Loaded cost per hour <output for="roi-cost" data-fmt="inr"></output><input type="range" id="roi-cost" min="300" max="5000" step="100" value="1200"></label>
+        </div>
+        <div class="result"><p class="muted">Time back each year</p><b id="roi-hours-out">0</b><p class="muted mt-1">Worth about</p><b id="roi-value-out">₹0</b><p class="muted mt-1">Assumes 46 working weeks. Your benchmark in week 1 and week 16 shows the real figure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="teams" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 class="section-title" id="ways-title">Three ways to work with us</h2>
+      <div class="cards">
+        <article class="card tint-sky"><span class="chip sky">Train</span><h3>Team plans</h3><p>Pro for everyone, with an admin dashboard, progress reports and a learning path built around your tools and policies.</p><p><b id="teams-price">$39 per seat / month</b><br><span class="muted">Minimum 5 seats. Yearly from $29.</span></p><a class="btn btn-primary" href="#contact">Get a team quote</a></article>
+        <article class="card tint-lav"><span class="chip">Hire</span><h3>Hiring partner</h3><p>Search anonymised, verified portfolios by skill and domain. Request introductions and track candidates in one place.</p><p><b>$300 per intern placed</b><br><span class="muted">One month's salary per full-time hire</span></p><a class="btn btn-primary" href="#contact">Become a hiring partner</a></article>
+        <article class="card tint-apr"><span class="chip sun">Solve</span><h3>Project briefs</h3><p>A team of 4 to 6 learners works on a real problem from your backlog for 2 to 4 weeks, with a facilitator in charge.</p><p><b>Free during the pilot</b><br><span class="muted">You keep the deliverables</span></p><a class="btn btn-primary" href="#contact">Send a brief</a></article>
+      </div>
+      <div hidden data-tiers="pro"></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="section-title" id="how-title">How a team rollout works</h2>
+      <ol class="steps">
+        <li><h3>Week 0: scope</h3><p>We map your team's most repeated work and pick the five workflows with the biggest payoff.</p></li>
+        <li><h3>Week 1: benchmark</h3><p>Everyone completes timed tasks from their own job, so you have a baseline.</p></li>
+        <li><h3>Weeks 2 to 8: learn and apply</h3><p>Live sessions plus Pro modules, applied straight to your workflows and tools.</p></li>
+        <li><h3>Week 9: prove it</h3><p>Re-run the benchmark. You get a report of hours saved and quality, per person and team.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-lav" aria-labelledby="trust-title">
+    <div class="wrap split">
+      <div><h2 class="section-title" id="trust-title">Built for security reviews</h2><p class="prose section-intro">Your data stays yours. We sign an NDA and a data processing agreement before any brief, and learner work on your data stays in your workspace.</p></div>
+      <dl>
+        <div><dt>Data in India</dt><dd>Hosted in AWS Mumbai, encrypted at rest and in transit, compliant with India's DPDP Act.</dd></div>
+        <div><dt>Single sign-on and admin controls</dt><dd>SSO, seat management and audit logs on team plans.</dd></div>
+        <div><dt>No training on your data</dt><dd>AI providers are used under zero-retention terms where available. Nothing you share is used to train models.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band-white" id="contact" aria-labelledby="contact-title">
+    <div class="wrap split">
+      <div>
+        <h2 class="section-title" id="contact-title">Book a 20-minute demo</h2>
+        <p class="prose section-intro">Tell us what you want your team to do faster, or who you're trying to hire. We reply within one working day.</p>
+        <p class="mt-2"><a href="small-business.html">Running a small business? See our done-for-you AI setup</a></p>
+      </div>
+      <form class="form" data-lead="partner" data-done="Thanks. We'll email you within one working day to book your demo." novalidate>
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name"><span class="err" id="c-name-err"></span></div>
+        <div class="field"><label for="c-email">Work email</label><input id="c-email" name="email" type="email" autocomplete="email"><span class="err" id="c-email-err"></span></div>
+        <div class="field"><label for="c-company">Company</label><input id="c-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="c-size">Team size</label><select id="c-size" name="size"><option>5 to 20</option><option>21 to 100</option><option>101 to 500</option><option>500+</option></select></div>
+        <div class="field full"><label for="c-bg">What would you like help with?</label><textarea id="c-bg" name="background"></textarea><span class="err" id="c-bg-err"></span></div>
+        <div class="visually-hidden" aria-hidden="true"><label for="c-web">Leave empty</label><input id="c-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" name="consent" value="yes"><span>AI Academy may store these details to reply to me, as described in the <a href="privacy.html">privacy notice</a>.</span></label>
+        <div><button class="btn btn-primary" type="submit">Book my demo</button></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<!--FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/plans.js"></script>
+<script src="assets/js/site.js"></script>

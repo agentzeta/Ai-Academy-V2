@@ -1,0 +1,99 @@
+@out: small-business.html
+@path: small-business.html
+@title: AI for small business: done-for-you setup in 4 weeks | AI Academy by AK
+@desc: Start with a free AI check. Book a ₹25,000 consultation, fully credited to the ₹1 lakh AI Starter package: two AI builds, team training and 30 days of support.
+@current: small-business.html
+---
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <a class="kicker" href="#check"><b>Free</b> 15-minute AI check for your business</a>
+        <h1>Your competitors are starting to use AI. Get it working in your business in 4 weeks.</h1>
+        <p class="lede">We find the work that eats your week, build AI into it, and train your team to run it. You pay a fixed price, with no retainers and no jargon.</p>
+        <div class="actions"><a class="btn btn-primary btn-lg" href="#book">Book a consultation</a><a class="btn btn-quiet btn-lg" href="#check">Get a free AI check</a></div>
+        <div class="reassure"><span>{{CHECK}}Consultation fee credited in full</span><span>{{CHECK}}Fixed price, fixed scope</span></div>
+      </div>
+      <div class="card" style="box-shadow:var(--shadow)">
+        <span class="chip ok">Typical results to aim for</span>
+        <ul class="ticks">
+          <li>{{CHECK}}<span><b>Proposals in 20 minutes, not half a day.</b> AI drafts from your past wins and price list.</span></li>
+          <li>{{CHECK}}<span><b>Inbox triaged before you open it.</b> Enquiries sorted, replies drafted for you to approve.</span></li>
+          <li>{{CHECK}}<span><b>A week of social videos from one recording.</b> Clipped, captioned and scheduled.</span></li>
+          <li>{{CHECK}}<span><b>Customers answered at 11pm.</b> A website or WhatsApp assistant that knows your products.</span></li>
+        </ul>
+        <p class="muted">We agree the target numbers with you in the consultation and measure them after 30 days.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="packages" aria-labelledby="pk-title">
+    <div class="wrap">
+      <h2 class="section-title" id="pk-title">Three steps, one fixed price</h2>
+      <div class="cards">
+        <article class="offer" id="check"><span class="chip ok">Step 1</span><h3>Free AI check</h3><div class="amount"><b>₹0</b></div><p class="muted">15-minute call plus a short questionnaire</p><ul class="ticks"><li>{{CHECK}}<span>Your 3 biggest time drains</span></li><li>{{CHECK}}<span>Which ones AI can realistically fix</span></li><li>{{CHECK}}<span>An honest "not yet" if it can't</span></li></ul><a class="btn btn-quiet" href="#book" data-pick="check">Get my free check</a></article>
+        <article class="offer"><span class="chip">Step 2</span><h3>Discovery consultation</h3><div class="amount"><b>₹25,000</b> <span class="muted">about $299</span></div><p class="muted">Half-day workshop with your team, then a written plan</p><ul class="ticks"><li>{{CHECK}}<span>Workflow map and ROI estimate</span></li><li>{{CHECK}}<span>Tool recommendations and monthly running costs</span></li><li>{{CHECK}}<span><b>100% credited</b> if you go ahead within 30 days</span></li></ul><a class="btn btn-primary" href="#book" data-pick="consultation">Book consultation</a></article>
+        <article class="offer hl"><span class="chip sun">Step 3, most chosen</span><h3>AI Starter package</h3><div class="amount"><b>₹1,00,000</b> <span class="muted">about $1,199</span></div><p class="muted">Consultation included. Live in 4 weeks.</p><ul class="ticks"><li>{{CHECK}}<span>Any <b>two builds</b> from the menu below</span></li><li>{{CHECK}}<span>Training for up to 5 staff, plus 3 months of Pro for 2 people</span></li><li>{{CHECK}}<span>30 days of fixes and tuning</span></li></ul><a class="btn btn-primary" href="#builder">Build my package</a></article>
+      </div>
+      <p class="muted mt-1">Prices exclude 18% GST. Third-party tool subscriptions (for example your website host or video tool) are billed to you directly, usually ₹2,000 to ₹8,000 a month. Optional Care plan after 30 days: ₹15,000 a month for updates, monitoring and one new automation each quarter.</p>
+    </div>
+  </section>
+
+  <section class="band band-lav" id="builder" aria-labelledby="menu-title">
+    <div class="wrap">
+      <h2 class="section-title" id="menu-title">Choose your two builds</h2>
+      <p class="prose section-intro">Each build has a fixed scope so you know exactly what you're getting. Need more? Extra builds are ₹40,000 each.</p>
+      <fieldset class="menu-pick" style="border:0;padding:0"><legend class="visually-hidden">Choose two builds</legend>
+        <label><input type="checkbox" data-name="Website with AI assistant"><b>Website with AI assistant</b>Up to 6 pages, mobile-first, with a chat assistant trained on your products and FAQs.</label>
+        <label><input type="checkbox" data-name="Email triage and replies"><b>Email triage and replies</b>Sorts incoming mail, drafts replies in your tone, flags anything urgent. Gmail or Outlook.</label>
+        <label><input type="checkbox" data-name="Proposal and quote generator"><b>Proposal and quote generator</b>Drafts branded proposals from a short form, using your past wins and price list.</label>
+        <label><input type="checkbox" data-name="Video creation pipeline"><b>Video creation pipeline</b>One recording becomes clipped, captioned social videos with a posting schedule.</label>
+        <label><input type="checkbox" data-name="WhatsApp customer assistant"><b>WhatsApp customer assistant</b>Answers common questions, takes bookings and hands over to a person when needed.</label>
+        <label><input type="checkbox" data-name="Invoice and document extraction"><b>Invoice and document extraction</b>Pulls data from invoices, receipts and forms into your sheet or accounting tool.</label>
+      </fieldset>
+      <p class="mt-1" id="builder-status" aria-live="polite" style="font-weight:600"></p>
+      <div class="unlock"><a class="btn btn-primary" href="#book">Book my consultation</a></div>
+    </div>
+  </section>
+
+  <section class="band band-white" aria-labelledby="not-title">
+    <div class="wrap split">
+      <div><h2 class="section-title" id="not-title">What's included, and what isn't</h2><p class="prose section-intro">Clear scope keeps the price fixed. Here's the fine print up front.</p></div>
+      <div>
+        <ul class="ticks"><li>{{CHECK}}<span>You own everything we build, including accounts, prompts and documentation</span></li><li>{{CHECK}}<span>Data stays in your accounts; we use your logins with your permission</span></li><li>{{CHECK}}<span>A named lead engineer, with supervised Academy learners on the team</span></li></ul>
+        <ul class="ticks no"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Custom software beyond the menu (we'll quote it separately)</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Paid ads, SEO campaigns or content writing</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Regulated advice, such as medical, legal or financial decisions made by AI</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="book" aria-labelledby="book-title">
+    <div class="wrap split">
+      <div>
+        <h2 class="section-title" id="book-title">Book your consultation or free check</h2>
+        <p class="prose section-intro">Tell us a little about your business. We'll send times for a call within one working day.</p>
+        <ol class="steps" style="grid-template-columns:1fr;margin-top:1.5rem">
+          <li><h3>Free check</h3><p>15 minutes on a call. You'll know if AI is worth it for you.</p></li>
+          <li><h3>Consultation</h3><p>Pay ₹25,000 by UPI, card or bank transfer. Credited if you go ahead.</p></li>
+          <li><h3>Build</h3><p>Four weeks to go live, then 30 days of support.</p></li>
+        </ol>
+      </div>
+      <form class="form" data-lead="smb" data-done="Thanks. We'll send call times within one working day." novalidate>
+        <div class="field"><label for="s-name">Your name</label><input id="s-name" name="name" autocomplete="name"><span class="err" id="s-name-err"></span></div>
+        <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email"><span class="err" id="s-email-err"></span></div>
+        <div class="field"><label for="s-phone">Phone or WhatsApp</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"><span class="err" id="s-phone-err"></span></div>
+        <div class="field"><label for="s-type">I'd like</label><select id="s-type" name="interest"><option value="check">The free AI check</option><option value="consultation">The ₹25,000 consultation</option><option value="starter">The ₹1 lakh AI Starter package</option></select></div>
+        <input type="hidden" id="sb-picks" name="builds">
+        <div class="field full"><label for="s-bg">What does your business do, and what takes up too much time?</label><textarea id="s-bg" name="background"></textarea><span class="err" id="s-bg-err"></span></div>
+        <div class="visually-hidden" aria-hidden="true"><label for="s-web">Leave empty</label><input id="s-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" name="consent" value="yes"><span>AI Academy may store these details to contact me, as described in the <a href="privacy.html">privacy notice</a>.</span></label>
+        <div><button class="btn btn-primary" type="submit">Request a call</button></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<!--FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/small-business.js"></script>

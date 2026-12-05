@@ -1,0 +1,40 @@
+@out: curriculum.html
+@path: curriculum.html
+@title: Curriculum: all 50 modules | AI Academy by AK
+@desc: Browse the full AI Academy curriculum: five parts, fifty modules, with learning objectives, daily schedule, exercises and how each module is assessed.
+@current: learners.html
+---
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Fifty modules, each ending in something you made.</h1>
+      <p class="prose section-intro">Open any module to see its objectives, day-by-day plan, exercises and how it's assessed. Modules 10, 20, 30, 40 and 50 are integration projects that pull the part together.</p>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="tabs" role="group" aria-label="Filter by part" id="part-tabs">
+        <button class="tab" type="button" aria-pressed="true" data-part="all">All parts</button>
+      </div>
+      <label class="search"><span class="visually-hidden">Search modules</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Search, e.g. prompting, finance" autocomplete="off">
+      </label>
+    </div>
+  </div>
+
+  <div class="wrap" id="curriculum" aria-live="polite"></div>
+
+  <dialog class="sheet" id="module-sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <button class="sheet-close" type="button" aria-label="Close module details" data-close>×</button>
+      <div id="sheet-body"></div>
+    </div>
+  </dialog>
+</main>
+<!--FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/curriculum.js"></script>

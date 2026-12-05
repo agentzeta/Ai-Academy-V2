@@ -1,0 +1,25 @@
+@out: login.html
+@path: login.html
+@title: Log in | AI Academy by AK
+@desc: Log in to AI Academy by AK.
+@robots: noindex
+---
+<main id="main" class="wrap" style="display:grid;place-items:center;padding:3rem 0 5rem">
+  <section class="panel-lg" style="width:min(440px,100%)">
+    <h1 style="font-size:var(--t-2xl)">Welcome back</h1>
+    <p class="muted">New here? <a href="signup.html">Start a 7-day free trial</a></p>
+    <div class="oauth"><button class="btn btn-quiet" type="button" data-oauth="google">Continue with Google</button><button class="btn btn-quiet" type="button" data-oauth="microsoft">Continue with Microsoft</button></div>
+    <p class="or">or with email</p>
+    <form class="form" style="grid-template-columns:1fr" id="login-form" novalidate>
+      <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username"></div>
+      <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password"><a href="#" class="muted" style="justify-self:end">Forgot password?</a></div>
+      <p class="form-status" id="l-status" role="alert"></p>
+      <button class="btn btn-primary btn-lg btn-block" type="submit">Log in</button>
+    </form>
+  </section>
+</main>
+<!--FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/login.js"></script>

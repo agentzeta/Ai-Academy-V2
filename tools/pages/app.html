@@ -1,0 +1,45 @@
+@out: app.html
+@path: app.html
+@title: Learner app | AI Academy by AK
+@desc: The AI Academy learner app: today's plan, lessons with a Socratic AI tutor, a multi-model playground, portfolio and career matches.
+@css: site.css,app.css
+@chrome: no
+---
+<a class="skip" href="#view">Skip to content</a>
+<div class="shell">
+  <aside class="side" id="side" aria-label="App navigation">
+    <a class="brand" href="./" aria-label="AI Academy by AK, back to website">
+      <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#7A87EC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 54 L29 13 L29 54"/><path d="M18.5 38 H29"/><path d="M29 36 L49 13"/><path d="M37.5 27 L53 54"/></g><circle cx="29" cy="12" r="5" fill="#F4A882"/></svg>
+      <span><span class="brand-name">AI Academy</span> <span class="brand-by">by AK</span></span>
+    </a>
+    <nav id="app-nav"></nav>
+    <div class="foot">
+      <label class="role">Viewing as
+        <select id="role">
+          <option value="learner">Learner, Priya</option>
+          <option value="wizard">Facilitator, Arjun</option>
+          <option value="company">Hiring partner, Meera</option>
+        </select>
+      </label>
+      <p class="demo-flag" id="demo-flag" hidden>Demo mode: answers are sample responses and nothing leaves your browser.</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <button class="menu-btn" id="menu-btn" aria-label="Open navigation" aria-controls="side" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <h1 id="view-title">Today</h1>
+      </div>
+      <div class="who"><span id="who-name">Priya Raman</span><span class="avatar" id="who-avatar" aria-hidden="true">PR</span></div>
+    </div>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/plans.js"></script>
+<script src="assets/js/app.js"></script>

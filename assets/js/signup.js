@@ -58,7 +58,11 @@
 
   $$("[data-cur]").forEach(b => b.addEventListener("click", () => { state.cur = b.dataset.cur; try { localStorage.setItem("aia.currency", state.cur); } catch {} draw(); }));
   $$("[data-next]").forEach(b => b.addEventListener("click", () => go(b.dataset.next)));
-  $$("[data-oauth]").forEach(b => b.addEventListener("click", () => { toast(`Signed in with ${b.dataset.oauth === "google" ? "Google" : "Microsoft"} (demo).`); go(paid() ? "pay" : "done"); }));
+  $$("[data-oauth]").forEach(b => b.addEventListener("click", () => {
+    const who = b.dataset.oauth === "google" ? "Google" : "Microsoft";
+    if (AIA.live) { const st = $("#acct-status"); st.className = "form-status bad"; st.textContent = `Signing up with ${who} isn't available yet. Use your email below.`; return; }
+    toast(`Signed in with ${who} (demo).`); go(paid() ? "pay" : "done");
+  }));
   $("#p-country").addEventListener("change", (e) => { e.target.dataset.touched = "1"; const inr = e.target.value === "IN"; if ((state.cur === "INR") !== inr) { state.cur = inr ? "INR" : "USD"; toast(inr ? "Switched to INR for an Indian billing address." : "Switched to USD for an international billing address."); draw(); } });
   $("#p-split").addEventListener("change", (e) => { state.split = e.target.checked; draw(); });
 
@@ -82,8 +86,7 @@
     try {
       if (AIA.live) {
         const o = await AIA.request("/billing/checkout", { method: "POST", body: { plan: state.plan, currency: state.cur, installments: state.split, country: $("#p-country").value, gstin: $("#p-gst").value || undefined } });
-        // Razorpay Checkout: https://checkout.razorpay.com/v1/checkout.js must be loaded on production pages
-        if (!window.Razorpay) throw new Error("The payment window couldn't load. Check your connection and try again.");
+        if (!window.Razorpay) await new Promise((ok, fail) => { const sc = document.createElement("script"); sc.src = "https://checkout.razorpay.com/v1/checkout.js"; sc.onload = ok; sc.onerror = () => fail(new Error("The payment window couldn't load. Check your connection and try again.")); document.head.appendChild(sc); });
         await new Promise((resolve, reject) => { const rz = new window.Razorpay({ key: o.keyId, order_id: o.orderId, subscription_id: o.subscriptionId, name: "AI Academy by AK", description: plan().name, currency: o.currency, amount: o.amount, theme: { color: "#5563D8" }, handler: resolve, modal: { ondismiss: () => reject(new Error("Payment was cancelled. Nothing was charged.")) } }); rz.open(); });
       } else await new Promise(r => setTimeout(r, 900));
       go("done");

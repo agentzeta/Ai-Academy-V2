@@ -15,6 +15,8 @@ const schema = z.object({
   JWT_ACCESS_SECRET: z.string().min(32, "JWT_ACCESS_SECRET must be at least 32 characters"),
   JWT_ISSUER: z.string().default("https://api.aiacademy.in"),
   ACCESS_TOKEN_TTL: z.string().default("15m"),
+  COOKIE_SAMESITE: z.enum(["strict", "lax", "none"]).default("lax"),
+  DATA_DIR: z.string().optional(),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
   DATA_ENCRYPTION_KEY: z.string().optional(),
   CREDENTIAL_SIGNING_KEY: z.string().optional(),

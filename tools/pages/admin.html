@@ -1,0 +1,46 @@
+@out: admin/index.html
+@path: admin/
+@title: CMS | AI Academy by AK
+@desc: Content management for AI Academy by AK.
+@css: site.css,app.css,cms.css
+@chrome: no
+@root: ..
+@robots: noindex
+---
+<a class="skip" href="#cms-main">Skip to content</a>
+
+<section class="signin" id="signin" aria-labelledby="signin-title">
+  <form class="signin-card" id="signin-form">
+    <img src="../assets/img/logo.svg" alt="AI Academy by AK" width="220" height="47">
+    <h1 id="signin-title">Sign in to the CMS</h1>
+    <div class="field"><label for="si-email">Work email</label><input id="si-email" type="email" autocomplete="username" value="editor@aiacademy.in" required></div>
+    <div class="field"><label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="current-password" value="demo-password" required></div>
+    <div class="field" id="si-role-wrap"><label for="si-role">Demo role</label>
+      <select id="si-role"><option value="author">Author: writes drafts</option><option value="editor" selected>Editor: reviews and approves</option><option value="publisher">Publisher: publishes and schedules</option><option value="admin">Admin: everything, plus users</option></select></div>
+    <button class="btn btn-primary" type="submit">Sign in</button>
+    <p class="muted" id="si-note">Demo mode: content is saved in this browser only. Connect the backend in assets/js/config.js to edit live content.</p>
+    <p class="form-status" id="si-status" role="alert"></p>
+  </form>
+</section>
+
+<div class="shell" id="cms" hidden>
+  <aside class="side" aria-label="CMS navigation">
+    <a class="brand" href="../" aria-label="Back to website">
+      <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#7A87EC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 54 L29 13 L29 54"/><path d="M18.5 38 H29"/><path d="M29 36 L49 13"/><path d="M37.5 27 L53 54"/></g><circle cx="29" cy="12" r="5" fill="#F4A882"/></svg>
+      <span><span class="brand-name">CMS</span> <span class="brand-by">AI Academy</span></span>
+    </a>
+    <nav id="cms-nav"></nav>
+    <div class="foot">
+      <p class="role" id="cms-who"></p>
+      <button class="btn btn-quiet btn-sm" type="button" id="signout">Sign out</button>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar"><h1 id="cms-title">Pages</h1><div class="who"><button class="btn btn-primary btn-sm" type="button" id="new-entry">New entry</button></div></div>
+    <main class="view" id="cms-main" tabindex="-1"></main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cms.js"></script>

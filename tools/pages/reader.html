@@ -1,0 +1,38 @@
+@out: reader.html
+@path: reader.html
+@title: Reader | AI Academy by AK
+@desc: Watch, read and take notes on free AI courses without leaving AI Academy.
+@current: resources.html
+---
+<main id="main" class="wrap">
+  <p style="padding-top:1.5rem"><a href="resources.html">Learning materials</a> <span class="muted">/</span> <span class="muted" id="rd-crumb">Loading…</span></p>
+  <div class="reader">
+    <article class="reader-main">
+      <div class="reader-frame" id="rd-frame"></div>
+      <div class="reader-body">
+        <div class="chips" id="rd-chips" style="margin:0"></div>
+        <h1 id="rd-title" style="font-size:var(--t-3xl)"></h1>
+        <p class="muted" id="rd-provider"></p>
+        <p class="prose" id="rd-summary"></p>
+        <div id="rd-pro"></div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn btn-primary" type="button" id="rd-done">Mark as complete</button>
+          <a class="btn btn-quiet" id="rd-source" target="_blank" rel="noopener">Open the original</a>
+        </div>
+      </div>
+    </article>
+    <aside class="reader-side">
+      <section class="card"><h3 style="font-size:var(--t-lg)">Your notes</h3><label class="visually-hidden" for="rd-notes">Notes</label><textarea id="rd-notes" placeholder="Jot down what you want to remember. Notes save on this device; sign in to sync them."></textarea><span class="muted" id="rd-saved" aria-live="polite"></span></section>
+      <section class="card"><h3 style="font-size:var(--t-lg)">Ask the tutor about this</h3>
+        <div id="rd-chat" style="display:grid;gap:.5rem;max-height:240px;overflow:auto" aria-live="polite"><p class="msg ai">Stuck on something in this resource? Ask me and I'll explain it with an example.</p></div>
+        <form id="rd-form" style="display:flex;gap:.4rem"><label class="visually-hidden" for="rd-q">Question</label><input id="rd-q" style="flex:1;font:inherit;padding:.6rem .8rem;border-radius:10px;border:1.5px solid var(--line)" placeholder="Ask a question"><button class="btn btn-primary btn-sm" type="submit">Ask</button></form>
+      </section>
+      <section class="card tint-lav"><h3 style="font-size:var(--t-lg)">Up next</h3><div id="rd-next" style="display:grid;gap:.4rem"></div></section>
+    </aside>
+  </div>
+</main>
+<!--FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/reader.js"></script>

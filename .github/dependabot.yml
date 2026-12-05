@@ -1,4 +1,17 @@
 version: 2
 updates:
-  - { package-ecosystem: npm, directory: /backend, schedule: { interval: weekly }, open-pull-requests-limit: 10 }
-  - { package-ecosystem: github-actions, directory: /, schedule: { interval: weekly } }
+  # Monthly, grouped, minor and patch only: one tidy PR instead of a flood. Major upgrades are done by hand.
+  - package-ecosystem: npm
+    directory: /backend
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
+    groups:
+      backend-minor-and-patch: { update-types: ["minor", "patch"] }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }

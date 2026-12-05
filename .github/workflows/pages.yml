@@ -23,7 +23,7 @@ jobs:
       - name: Assemble static site (exclude backend and docs)
         run: |
           mkdir _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'backend' --exclude 'docs' --exclude '_site' --exclude '*.md' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'backend' --exclude 'docs' --exclude 'tools' --exclude '_site' --exclude '*.md' ./ _site/
       - name: Check links and HTML
         run: |
           npx --yes html-validate@9 "_site/**/*.html" || echo "::warning::HTML validation reported issues"

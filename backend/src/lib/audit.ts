@@ -15,5 +15,8 @@ export async function audit(req: Request | null, action: string, entity: string,
         after: (change?.after ?? undefined) as Prisma.InputJsonValue | undefined
       }
     });
-  } catch { /* audit failures are reported by DB monitoring, not to the user */ }
+  } catch (err) {
+    if (tx !== prisma) throw err; // inside a transaction the statement already aborted it; let the caller roll back
+    /* outside a transaction, audit failures are reported by DB monitoring, not to the user */
+  }
 }

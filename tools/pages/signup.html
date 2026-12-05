@@ -1,0 +1,79 @@
+@out: signup.html
+@path: signup.html
+@title: Start your free trial | AI Academy by AK
+@desc: Create your account and start 7 days of Pro free, no card needed. Or reserve your Career Cohort seat, paying in USD or INR.
+@robots: noindex
+---
+<main id="main" class="wrap">
+  <div class="flow">
+    <div>
+      <div class="flow-steps" aria-label="Progress"><span data-s="plan">1. Plan</span><span data-s="account">2. Account</span><span data-s="pay">3. Payment</span><span data-s="done">4. Start</span></div>
+
+      <section class="panel-lg" data-step="plan">
+        <h2>Choose your plan</h2>
+        <p class="muted">You can switch plans later. Your progress always comes with you.</p>
+        <div class="seg" role="group" aria-label="Currency" style="margin-top:1rem"><button type="button" data-cur="USD">USD $</button><button type="button" data-cur="INR">INR ₹</button></div>
+        <div class="plan-pick" id="plan-pick"></div>
+        <div style="margin-top:1.4rem"><button class="btn btn-primary btn-lg" type="button" data-next="account">Continue</button></div>
+      </section>
+
+      <section class="panel-lg" data-step="account" hidden>
+        <h2>Create your account</h2>
+        <p class="muted">Already have one? <a href="login.html">Log in</a></p>
+        <div class="oauth"><button class="btn btn-quiet" type="button" data-oauth="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 019.5 24c0-1.6.3-3.2.8-4.7l-7.8-6A24 24 0 000 24c0 3.9.9 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><button class="btn btn-quiet" type="button" data-oauth="microsoft"><svg width="18" height="18" viewBox="0 0 23 23" aria-hidden="true"><path fill="#F35325" d="M1 1h10v10H1z"/><path fill="#81BC06" d="M12 1h10v10H12z"/><path fill="#05A6F0" d="M1 12h10v10H1z"/><path fill="#FFBA08" d="M12 12h10v10H12z"/></svg>Continue with Microsoft</button></div>
+        <p class="or">or with email</p>
+        <form class="form" id="acct-form" novalidate>
+          <div class="field"><label for="a-first">First name</label><input id="a-first" autocomplete="given-name"><span class="err" id="a-first-err"></span></div>
+          <div class="field"><label for="a-last">Last name</label><input id="a-last" autocomplete="family-name"></div>
+          <div class="field full"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email"><span class="err" id="a-email-err"></span></div>
+          <div class="field full"><label for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="new-password" aria-describedby="a-pass-hint"><span class="muted" id="a-pass-hint">At least 12 characters, mixing letters with numbers or symbols.</span><span class="err" id="a-pass-err"></span></div>
+          <label class="consent"><input type="checkbox" id="a-terms"><span>I agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy notice</a>.</span></label>
+          <label class="consent"><input type="checkbox" id="a-news" checked><span>Send me the weekly AI-at-work newsletter. You can unsubscribe anytime.</span></label>
+          <p class="form-status" id="acct-status" role="alert"></p>
+          <div class="full" style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-quiet" type="button" data-next="plan">Back</button><button class="btn btn-primary btn-lg" type="submit" id="acct-submit">Create account</button></div>
+        </form>
+      </section>
+
+      <section class="panel-lg" data-step="pay" hidden>
+        <h2>Payment</h2>
+        <p class="muted" id="pay-intro"></p>
+        <div class="paymethods" id="paymethods" role="radiogroup" aria-label="Payment method"></div>
+        <div class="form" style="margin-top:1.2rem">
+          <div class="field"><label for="p-country">Billing country</label><select id="p-country"><option value="IN">India</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="AE">United Arab Emirates</option><option value="SG">Singapore</option><option value="OTHER">Another country</option></select></div>
+          <div class="field" id="gst-field"><label for="p-gst">GSTIN (optional, for a business invoice)</label><input id="p-gst" placeholder="22AAAAA0000A1Z5"></div>
+          <label class="consent" id="split-wrap"><input type="checkbox" id="p-split"><span id="split-label">Pay in 3 monthly instalments</span></label>
+        </div>
+        <p class="form-status" id="pay-status" role="alert"></p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem"><button class="btn btn-quiet" type="button" data-next="account">Back</button><button class="btn btn-primary btn-lg" type="button" id="pay-btn">Pay securely</button></div>
+        <p class="muted mt-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> Processed by Razorpay. We never see or store your card details. Full refund within 14 days of your start date.</p>
+      </section>
+
+      <section class="panel-lg" data-step="done" hidden>
+        <span class="chip ok">You're in</span>
+        <h2 style="margin-top:.8rem" id="done-title">Your 7-day Pro trial has started</h2>
+        <p class="prose" id="done-text">We've sent a welcome email. Here's how to get the most from your first week.</p>
+        <ol class="steps" style="grid-template-columns:1fr;margin-top:1.2rem">
+          <li><h3>Take the 10-minute benchmark</h3><p>A short timed task from your own job, so you can see your improvement later.</p></li>
+          <li><h3>Ask the tutor your first question</h3><p>Try one thing you'd like to automate this week.</p></li>
+          <li><h3>Finish Module 1</h3><p>How AI works and where it fails. About 45 minutes.</p></li>
+        </ol>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem"><a class="btn btn-primary btn-lg" href="app.html#/today">Open my dashboard</a><a class="btn btn-quiet" href="resources.html">Browse learning materials</a></div>
+      </section>
+    </div>
+
+    <aside class="summary" aria-label="Order summary">
+      <b style="font-size:var(--t-lg)">Summary</b>
+      <div class="line"><span id="sum-plan">Pro</span><b id="sum-price"></b></div>
+      <div class="line"><span id="sum-note"></span></div>
+      <div class="line total"><span>Due today</span><span id="sum-today"></span></div>
+      <ul class="ticks" id="sum-features" style="margin:0"></ul>
+      <p class="muted" id="sum-tax"></p>
+    </aside>
+  </div>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/plans.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/signup.js"></script>

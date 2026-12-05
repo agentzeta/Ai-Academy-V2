@@ -1,0 +1,9 @@
+# Docker build context is the repo root; only the backend and shared data are needed.
+*
+!backend/
+!assets/data/
+backend/node_modules
+backend/dist
+backend/.env
+backend/.env.*
+backend/coverage

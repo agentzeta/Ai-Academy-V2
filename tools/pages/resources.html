@@ -1,0 +1,64 @@
+@out: resources.html
+@path: resources.html
+@title: Learning materials: the best free AI courses, books and guides | AI Academy by AK
+@desc: Hand-picked free AI courses from Hugging Face, Anthropic, DeepLearning.AI, fast.ai and more, plus free books, guides, communities and newsletters. Pro adds technical study paths.
+@current: resources.html
+---
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Learn anything in AI, free, without the noise.</h1>
+      <p class="prose section-intro">Hand-picked courses, books, guides, communities and newsletters. Open any of them here to take notes, track progress and ask the tutor.</p>
+      <div class="actions"><a class="btn btn-primary" href="signup.html#plan=free">Create a free account to save progress</a><a class="btn btn-quiet" href="#technical" data-goto="technical">Explore the Pro technical library</a></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="tabs" role="group" aria-label="Category" id="res-tabs">
+        <button class="tab" type="button" data-cat="courses" aria-pressed="true">Courses</button>
+        <button class="tab" type="button" data-cat="books" aria-pressed="false">Free books</button>
+        <button class="tab" type="button" data-cat="guides" aria-pressed="false">Guides</button>
+        <button class="tab" type="button" data-cat="communities" aria-pressed="false">Communities</button>
+        <button class="tab" type="button" data-cat="newsletters" aria-pressed="false">Newsletters</button>
+        <button class="tab" type="button" data-cat="technical" aria-pressed="false" id="technical"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Technical (Pro)</button>
+      </div>
+      <label class="search"><span class="visually-hidden">Search learning materials</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="res-q" placeholder="Search, e.g. agents, prompting" autocomplete="off"></label>
+    </div>
+  </div>
+
+  <div class="wrap res-layout">
+    <aside class="res-filters" aria-label="Filters">
+      <fieldset><legend>Level</legend>
+        <label><input type="checkbox" name="level" value="Beginner" checked> Beginner</label>
+        <label><input type="checkbox" name="level" value="Intermediate" checked> Intermediate</label>
+        <label><input type="checkbox" name="level" value="Advanced" checked> Advanced</label>
+      </fieldset>
+      <fieldset><legend>Cost</legend>
+        <label><input type="radio" name="cost" value="all" checked> Everything</label>
+        <label><input type="radio" name="cost" value="free"> Completely free</label>
+        <label><input type="radio" name="cost" value="cert"> Free certificate</label>
+      </fieldset>
+      <fieldset><legend>Format</legend>
+        <label><input type="checkbox" name="watch" value="here"> Watch here (video)</label>
+      </fieldset>
+      <div class="card tint-lav" style="padding:1.1rem"><b>Featured for advanced readers</b><p style="font-size:var(--t-sm)">Latent Space, Import AI, Interconnects and Ahead of AI.</p><button class="btn btn-quiet btn-sm" type="button" data-goto="newsletters">See newsletters</button></div>
+    </aside>
+    <div>
+      <div class="res-meta"><p class="muted" id="res-count" aria-live="polite"></p>
+        <label class="muted">Sort by <select id="res-sort"><option value="pop">Most popular</option><option value="az">A to Z</option><option value="level">Level, easiest first</option><option value="time">Shortest first</option></select></label></div>
+      <div class="res-grid" id="res-grid"></div>
+      <nav class="pager" id="res-pager" aria-label="Pages"></nav>
+      <div class="paywall" id="paywall" hidden>
+        <div><h3 style="font-size:var(--t-xl)">Unlock the technical library with Pro</h3><p>Study paths on interpretability, inference, compute and chip design: what to read in what order, our plain-English notes, and labs with the tutor.</p></div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-sun" href="signup.html#plan=pro">Try Pro free for 7 days</a><a class="btn btn-quiet" href="pricing.html">See pricing</a></div>
+      </div>
+      <p class="muted mt-2">We link to the original sources and don't copy their content. Prices and free status are checked monthly; last checked December 2026. Coursera now gives a free preview of the first module, with financial aid for the rest.</p>
+    </div>
+  </div>
+</main>
+<!--FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/resources.js"></script>

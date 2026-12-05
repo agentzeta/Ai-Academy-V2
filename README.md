@@ -19,9 +19,21 @@ The website, learner app, CMS and backend for **AI Academy by AK**, a 16-week, c
 | `docs/PRD.md` | Product requirements, including enterprise, security, privacy (DPDP), accessibility and performance criteria. |
 | `docs/CMS.md` | CMS roles, workflow and content rules. |
 | `docs/DEPLOYMENT.md` | How to deploy the site and the backend. |
+| `docs/CODE-REVIEW.md` | December 2026 code review: what was fixed and what is still open. |
 | `docs/AI-KEYS.md` | Key rotation, fallbacks and the Ask box. |
 | `docs/PAYMENTS.md` | USD and INR pricing, Razorpay setup, GST. |
 | `docs/SMALL-BUSINESS-OFFER.md` | Evaluation of the ₹25k consultation and ₹1L package. |
+
+## Editing pages
+
+The HTML files at the root are generated. Edit the templates in `tools/pages/`, then rebuild:
+
+```bash
+python3 tools/build_pages.py        # adds the shared header, footer, security policy and FAQ data
+python3 -m http.server 8000 & python3 tools/audit_pages.py http://localhost:8000/   # needs Playwright
+```
+
+Content in `assets/data/*.json` (curriculum, learning materials, builder resources) is read directly by the pages and the API. `node tools/check-links.mjs` checks every external link (also runs monthly in GitHub Actions).
 
 ## Run the website locally
 
@@ -39,7 +51,7 @@ In `assets/js/config.js`, set `apiBase` to your API origin, e.g. `"https://api.a
 ```bash
 cd backend
 cp .env.example .env        # fill in secrets
-docker compose up --build   # Postgres, Redis, Mailpit, API, worker
+docker compose up --build   # Postgres, Redis, Mailpit, API, worker (image builds from the repo root)
 npx prisma migrate dev && npm run db:seed
 ```
 

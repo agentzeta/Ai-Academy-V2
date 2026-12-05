@@ -1,6 +1,4 @@
 import { Router } from "express";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { prisma } from "../../lib/prisma.js";
 import { ah, ok } from "../../lib/http.js";
@@ -8,11 +6,12 @@ import { notFound } from "../../lib/errors.js";
 import { authenticate, optionalAuth } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
 import { currentPlan } from "../billing/entitlements.js";
+import { readData } from "../../lib/data.js";
 
 /** Learning materials. The catalogue ships with the site (assets/data/resources.json) and can be overridden from the CMS.
  *  We link to sources; Pro adds our study paths and notes. We never re-host third-party content. */
 type Resource = { id: string; cat: string; title: string; provider: string; url: string; level: string; time: string; cost: string; tags: string[]; summary: string; embed?: string | null; pro: boolean; pop: number; path?: string | null };
-const CATALOGUE: Resource[] = JSON.parse(readFileSync(fileURLToPath(new URL("../../../../assets/data/resources.json", import.meta.url)), "utf8"));
+const CATALOGUE = readData<Resource[]>("resources.json");
 const PER_PAGE = 12;
 
 export const resourcesRouter = Router();

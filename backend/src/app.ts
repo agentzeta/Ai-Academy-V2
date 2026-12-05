@@ -38,7 +38,7 @@ export function createApp() {
     crossOriginResourcePolicy: { policy: "same-site" }
   }));
   app.use(cors({
-    origin: (origin, cb) => (!origin || env.CORS_ORIGINS.includes(origin) ? cb(null, true) : cb(new Error("Origin not allowed"))),
+    origin: (origin, cb) => (!origin || env.CORS_ORIGINS.includes(origin) ? cb(null, true) : cb(null, false)),
     credentials: true, methods: ["GET", "POST", "PUT", "PATCH", "DELETE"], allowedHeaders: ["Content-Type", "Authorization", "X-Request-Id"], maxAge: 600
   }));
   app.use(compression());
