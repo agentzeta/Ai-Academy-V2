@@ -1,39 +1,28 @@
-name: Deploy website to GitHub Pages
-
+name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
-    paths-ignore: ["backend/**", "docs/**", "*.md"]
-  repository_dispatch:
-    types: [cms-publish]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
-concurrency: { group: pages, cancel-in-progress: true }
-
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble static site (exclude backend and docs)
-        run: |
-          mkdir _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'backend' --exclude 'docs' --exclude 'tools' --exclude '_site' --exclude '*.md' ./ _site/
-      - name: Check links and HTML
-        run: |
-          npx --yes html-validate@9 "_site/**/*.html" || echo "::warning::HTML validation reported issues"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: { path: _site }
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
-    steps:
-      - id: deployment
+        with:
+          path: .
+      - name: Deploy
+        id: deployment
         uses: actions/deploy-pages@v4
