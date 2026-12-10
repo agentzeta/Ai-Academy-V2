@@ -3,7 +3,7 @@ import type { Request } from "express";
 import { prisma } from "../../lib/prisma.js";
 import { audit } from "../../lib/audit.js";
 import { AppError, badRequest, conflict, forbidden, notFound } from "../../lib/errors.js";
-import { queues } from "../../workers/queues.js";
+import { jobs } from "../../jobs/index.js";
 import { CONTENT_TYPES, publishBlockers, type ContentType } from "./content-types.js";
 import { canEdit, canTransition, statusAfterEdit, type Action } from "./workflow.js";
 
@@ -70,8 +70,8 @@ export async function transition(req: Request, id: string, action: Action, body:
     return updated;
   });
 
-  if (action === "schedule" && publishAt) await queues.cms.add("publish", { entryId: id }, { delay: publishAt.getTime() - Date.now(), jobId: `publish:${id}:${publishAt.getTime()}`, attempts: 5, backoff: { type: "exponential", delay: 30_000 } });
-  if (["publish", "unpublish", "archive"].includes(action)) await queues.cms.add("rebuild-site", { reason: `${action} ${entry.type}` }, { jobId: "rebuild", removeOnComplete: true, delay: 15_000 });
+  if (action === "schedule" && publishAt) await jobs.publishCmsEntryAt(id, publishAt);
+  if (["publish", "unpublish", "archive"].includes(action)) await jobs.rebuildSite(`${action} ${entry.type}`);
   return result;
 }
 

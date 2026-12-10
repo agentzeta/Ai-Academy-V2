@@ -10,7 +10,7 @@ import { logger } from "../../lib/logger.js";
 import { authenticate } from "../../middleware/auth.js";
 import { formLimiter } from "../../middleware/rateLimit.js";
 import { validate } from "../../middleware/validate.js";
-import { queues } from "../../workers/queues.js";
+import { jobs } from "../../jobs/index.js";
 import { currentPlan } from "./entitlements.js";
 import { PLANS, SERVICES, TRIAL_DAYS, type Currency } from "./plans.js";
 import * as rzp from "./razorpay.js";
@@ -70,8 +70,8 @@ billingRouter.post("/webhooks/razorpay", raw({ type: "application/json", limit: 
       if (map[ev.event]) await tx.subscription.update({ where: { id: s.id }, data: map[ev.event]! });
     }
   });
-  if (ev.event === "payment.captured") await queues.email.add("payment-receipt", { orderId: pay?.order_id });
-  if (ev.event === "subscription.pending") await queues.email.add("payment-retry", { subscriptionId: sub?.id });
+  if (ev.event === "payment.captured") await jobs.email("payment-receipt", { orderId: pay?.order_id });
+  if (ev.event === "subscription.pending") await jobs.email("payment-retry", { subscriptionId: sub?.id });
   ok(res, { received: true });
 }));
 
@@ -95,7 +95,7 @@ billingRouter.post("/billing/trial", body, authenticate, ah(async (req, res) => 
     prisma.subscription.create({ data: { userId: user.id, plan: "pro", status: "TRIALING", trialEndsAt } }),
     prisma.user.update({ where: { id: user.id }, data: { hadTrial: true } })
   ]);
-  await queues.email.add("trial-ending", { userId: user.id }, { delay: (TRIAL_DAYS - 2) * DAY });
+  await jobs.email("trial-ending", { userId: user.id }, { delayMs: (TRIAL_DAYS - 2) * DAY });
   await audit(req, "billing.trial.start", "subscription", sub.id);
   ok(res, { plan: "pro", status: "trialing", trialEndsAt }, undefined, 201);
 }));

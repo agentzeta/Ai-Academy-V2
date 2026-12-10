@@ -1,0 +1,55 @@
+name: Deploy Trigger.dev tasks
+
+# Deploys backend/src/trigger/* to Trigger.dev on every push to main that touches the backend.
+# Setup (once), in GitHub → Settings → Secrets and variables → Actions:
+#   Secret   TRIGGER_ACCESS_TOKEN  Trigger.dev → Account → Personal Access Tokens
+#   Variable TRIGGER_PROJECT_REF   Trigger.dev → Project settings, e.g. proj_abc123
+# Until the secret exists, this workflow skips itself.
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/trigger-deploy.yml"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Trigger.dev environment"
+        type: choice
+        options: [prod, staging]
+        default: prod
+
+permissions: { contents: read }
+
+concurrency:
+  group: trigger-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: backend } }
+    env:
+      TRIGGER_ACCESS_TOKEN: ${{ secrets.TRIGGER_ACCESS_TOKEN }}
+      TRIGGER_PROJECT_REF: ${{ vars.TRIGGER_PROJECT_REF }}
+    steps:
+      - name: Check setup
+        id: setup
+        working-directory: .
+        run: |
+          if [ -z "$TRIGGER_ACCESS_TOKEN" ] || [ -z "$TRIGGER_PROJECT_REF" ]; then
+            echo "::notice::Trigger.dev deploy skipped: add the TRIGGER_ACCESS_TOKEN secret and TRIGGER_PROJECT_REF variable to enable it."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.setup.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.setup.outputs.ready == 'true'
+        with: { node-version: 20, cache: npm, cache-dependency-path: backend/package.json }
+      - run: npm install
+        if: steps.setup.outputs.ready == 'true'
+      - name: Deploy
+        if: steps.setup.outputs.ready == 'true'
+        run: npx trigger.dev@4.9.6 deploy --env "${{ inputs.environment || 'prod' }}"

@@ -54,7 +54,7 @@ SEED_ADMIN_EMAIL=you@aiacademy.in SEED_ADMIN_PASSWORD='a-long-unique-password' n
 Run two processes from the same image:
 
 - API: `node dist/index.js` (health check `/healthz`, readiness check `/readyz`)
-- Worker: `node dist/workers/index.js`
+- Worker: `node dist/workers/index.js`, **or** run background jobs on Trigger.dev instead and skip the worker. See [TRIGGER.md](TRIGGER.md).
 
 ### Production checklist
 
@@ -69,3 +69,4 @@ Run two processes from the same image:
 - [ ] Staff accounts have two-factor sign-in
 - [ ] Privacy notice and terms reviewed by counsel
 - [ ] `assets/js/config.js` → `apiBase` set on the website
+- [ ] Background jobs: Trigger.dev project created, GitHub secret and variable added, task environment variables set, `TRIGGER_SECRET_KEY` set on the API ([TRIGGER.md](TRIGGER.md))

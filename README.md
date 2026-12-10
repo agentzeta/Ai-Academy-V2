@@ -21,6 +21,7 @@ The website, learner app, CMS and backend for **AI Academy by AK**, a 16-week, c
 | `docs/DEPLOYMENT.md` | How to deploy the site and the backend. |
 | `docs/CODE-REVIEW.md` | December 2026 code review: what was fixed and what is still open. |
 | `docs/AI-KEYS.md` | Key rotation, fallbacks and the Ask box. |
+| `docs/TRIGGER.md` | Background jobs on Trigger.dev: tasks, GitHub deploys, setup. |
 | `docs/PAYMENTS.md` | USD and INR pricing, Razorpay setup, GST. |
 | `docs/SMALL-BUSINESS-OFFER.md` | Evaluation of the ₹25k consultation and ₹1L package. |
 

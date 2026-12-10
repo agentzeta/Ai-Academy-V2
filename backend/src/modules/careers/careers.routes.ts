@@ -6,7 +6,7 @@ import { forbidden, notFound } from "../../lib/errors.js";
 import { audit } from "../../lib/audit.js";
 import { authenticate, requireRole } from "../../middleware/auth.js";
 import { uuidParam, validate } from "../../middleware/validate.js";
-import { queues } from "../../workers/queues.js";
+import { jobs } from "../../jobs/index.js";
 import { score, WEIGHTS, type Candidate } from "./matching.js";
 
 export const careersRouter = Router();
@@ -37,7 +37,7 @@ careersRouter.post("/jobs/:id/apply", requireRole("LEARNER"), validate({ params:
   if (!job) throw notFound("That opportunity");
   const m = score(await candidateOf(req.user!.id), { ...job, payMaxInr: job.payMaxInr ?? undefined, city: job.city ?? undefined, domain: job.domain ?? undefined, startsOn: job.startsOn ?? undefined, workStyle: [] });
   const app = await prisma.jobApplication.create({ data: { jobId: job.id, userId: req.user!.id, matchScore: m.total, matchBreakdown: m.breakdown } });
-  await queues.email.add("intro-requested", { applicationId: app.id });
+  await jobs.email("intro-requested", { applicationId: app.id });
   ok(res, app, undefined, 201);
 }));
 

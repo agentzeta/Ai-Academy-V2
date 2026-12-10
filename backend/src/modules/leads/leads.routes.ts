@@ -5,7 +5,7 @@ import { ah, ok } from "../../lib/http.js";
 import { sha256 } from "../../lib/crypto.js";
 import { formLimiter } from "../../middleware/rateLimit.js";
 import { validate } from "../../middleware/validate.js";
-import { queues } from "../../workers/queues.js";
+import { jobs } from "../../jobs/index.js";
 
 export const leadsRouter = Router();
 
@@ -31,6 +31,6 @@ leadsRouter.post("/", formLimiter, validate({ body }), ah(async (req, res) => {
   const lead = await prisma.lead.create({
     data: { name: b.name, email: b.email, phone: b.phone || null, company: b.company, program: b.program, interest: b.interest, details: { builds: b.builds, size: b.size }, background: b.background, source: b.source, utm: b.utm, consentAt: new Date(), ipHash: req.ip ? sha256(req.ip).slice(0, 16) : null }
   });
-  await queues.email.add("lead-received", { leadId: lead.id });
+  await jobs.email("lead-received", { leadId: lead.id });
   ok(res, { id: lead.id, status: "received" }, undefined, 201);
 }));
