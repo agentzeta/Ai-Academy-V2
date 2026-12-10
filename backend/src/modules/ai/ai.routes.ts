@@ -9,7 +9,7 @@ import { logger } from "../../lib/logger.js";
 import { authenticate } from "../../middleware/auth.js";
 import { aiLimiter } from "../../middleware/rateLimit.js";
 import { validate } from "../../middleware/validate.js";
-import { queues } from "../../workers/queues.js";
+import { jobs } from "../../jobs/index.js";
 import { currentPlan } from "../billing/entitlements.js";
 import { complete, MODELS, reserveQuota, stream, usageToday, type ModelAlias } from "./gateway.js";
 import { screenInput } from "./moderation.js";
@@ -41,7 +41,7 @@ aiRouter.post("/chat", validate({ body: chatBody }), ah(async (req, res) => {
   const screen = screenInput(body.message);
   if (screen.action === "reject") throw badRequest(screen.message);
   if (screen.action === "crisis") {
-    if (ctx.wizardId) await queues.email.add("wellbeing-checkin", { toUserId: ctx.wizardId, learnerId: u.id }, { removeOnComplete: true });
+    if (ctx.wizardId) await jobs.email("wellbeing-checkin", { toUserId: ctx.wizardId, learnerId: u.id });
     logger.warn({ userId: u.id }, "tutor crisis path triggered");
     return ok(res, { reply: screen.reply, mode: body.mode, crisis: true });
   }

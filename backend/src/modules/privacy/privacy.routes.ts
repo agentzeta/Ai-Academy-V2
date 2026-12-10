@@ -5,7 +5,7 @@ import { ah, ok } from "../../lib/http.js";
 import { audit } from "../../lib/audit.js";
 import { authenticate } from "../../middleware/auth.js";
 import { validate } from "../../middleware/validate.js";
-import { queues } from "../../workers/queues.js";
+import { jobs } from "../../jobs/index.js";
 
 /** DPDP Act 2023: itemised consent, withdrawal as easy as grant, access/correction/erasure/nomination/grievance. */
 export const NOTICE_VERSION = "2026-12-03";
@@ -38,7 +38,7 @@ privacyRouter.put("/consents/:purpose", validate({ params: z.object({ purpose: z
 
 privacyRouter.post("/requests", validate({ body: z.object({ kind: z.enum(["access", "correction", "erasure", "nomination", "grievance"]), details: z.string().trim().max(4000).optional() }) }), ah(async (req, res) => {
   const r = await prisma.privacyRequest.create({ data: { userId: req.user!.id, kind: req.body.kind, details: req.body.details, dueAt: new Date(Date.now() + RESPONSE_DAYS * 86_400_000) } });
-  if (r.kind === "access") await queues.email.add("data-export", { requestId: r.id, userId: req.user!.id });
+  if (r.kind === "access") await jobs.email("data-export", { requestId: r.id, userId: req.user!.id });
   await audit(req, `privacy.${r.kind}`, "privacy_request", r.id);
   ok(res, { id: r.id, kind: r.kind, dueAt: r.dueAt, message: r.kind === "access" ? "We'll email a download link within 24 hours." : `We'll respond by ${r.dueAt.toLocaleDateString("en-IN", { dateStyle: "long" })}.` }, undefined, 201);
 }));

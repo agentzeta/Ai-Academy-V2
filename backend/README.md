@@ -16,7 +16,7 @@ Node 20 · TypeScript · Express · Prisma (PostgreSQL 16 + pgvector) · Redis �
 | privacy | `src/modules/privacy` | DPDP consents (itemised, withdrawable) and data principal requests |
 | payments | `src/modules/payments` | Razorpay orders and HMAC-verified, idempotent webhooks |
 | admin | `src/modules/admin` | Metrics, user roles, leads |
-| workers | `src/workers` | AI grading drafts, scheduled publishing, site rebuilds, email |
+| jobs | `src/jobs`, `src/trigger`, `src/workers` | AI grading drafts, scheduled publishing, site rebuilds, email. Runs on Trigger.dev when `TRIGGER_SECRET_KEY` is set, otherwise on the BullMQ worker ([docs/TRIGGER.md](../docs/TRIGGER.md)) |
 
 ## Develop
 
@@ -27,7 +27,7 @@ npm install
 npx prisma migrate dev --name init
 npm run db:seed
 npm run dev          # API on :8080
-npm run worker:dev   # background jobs
+npm run worker:dev   # background jobs (BullMQ), or `npm run trigger:dev` for Trigger.dev
 npm test
 ```
 

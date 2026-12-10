@@ -45,6 +45,9 @@ const schema = z.object({
   SITE_REBUILD_REPO: z.string().optional(),
   SITE_REBUILD_TOKEN: z.string().optional(),
 
+  /* Trigger.dev: set to run background jobs on Trigger.dev instead of the BullMQ worker */
+  TRIGGER_SECRET_KEY: z.string().optional(),
+
   SENTRY_DSN: z.string().optional()
 }).superRefine((env, ctx) => {
   if (env.NODE_ENV === "production") {

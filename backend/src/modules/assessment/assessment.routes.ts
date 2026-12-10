@@ -7,7 +7,7 @@ import { badRequest, forbidden, notFound } from "../../lib/errors.js";
 import { audit } from "../../lib/audit.js";
 import { authenticate, requireRole } from "../../middleware/auth.js";
 import { uuidParam, validate } from "../../middleware/validate.js";
-import { queues } from "../../workers/queues.js";
+import { jobs } from "../../jobs/index.js";
 import { issueCredential, publicJwk } from "../credentials/credentials.js";
 
 export const assessmentRouter = Router();
@@ -29,7 +29,7 @@ assessmentRouter.post("/assignments/:id/submit", requireRole("LEARNER"), validat
   const existing = await prisma.submission.findFirst({ where: { assignmentId: a.id, authorId: req.user!.id, status: { in: ["SUBMITTED", "AI_REVIEWED"] } } });
   if (existing) throw badRequest("You already have a submission waiting for review. You can edit it after feedback.");
   const s = await prisma.submission.create({ data: { assignmentId: a.id, authorId: req.user!.id, body: req.body.body, attachments: req.body.attachments, status: "SUBMITTED", submittedAt: new Date() } });
-  await queues.grading.add("ai-draft", { submissionId: s.id }, { jobId: `grade:${s.id}` });
+  await jobs.gradeSubmission(s.id);
   ok(res, s, undefined, 201);
 }));
 
@@ -69,6 +69,6 @@ assessmentRouter.post("/review/:id", requireRole("WIZARD"), validate({ params: u
     await audit(req, `review.${b.decision}`, "submission", s.id, { before: { aiScore: s.aiScore }, after: { finalScore: b.finalScore } }, tx);
     return u;
   });
-  await queues.email.add("feedback-ready", { submissionId: s.id });
+  await jobs.email("feedback-ready", { submissionId: s.id });
   ok(res, updated);
 }));
