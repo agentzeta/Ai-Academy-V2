@@ -47,6 +47,9 @@
     "rate-limit-redis": "^4.2.0",
     "zod": "^3.24.1"
   },
+  "overrides": {
+    "ws": "^8.23.0"
+  },
   "devDependencies": {
     "@trigger.dev/build": "^4.9.6",
     "@types/compression": "^1.7.5",
